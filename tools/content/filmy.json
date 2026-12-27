@@ -1,0 +1,46 @@
+[
+  {"group": "Rozmowa z psychologiem", "films": [
+    {"id": "7702129021672328470", "kind": "video", "title": "Ile sesji trzeba, żeby coś się zmieniło?", "desc": "Dwa badania o tym, ile spotkań potrzeba do poprawy."},
+    {"id": "7687617528520002838", "kind": "video", "title": "Czy psycholog czyta Cię jak otwartą książkę?", "desc": "Co psycholog naprawdę myśli podczas sesji."},
+    {"id": "7700634643128683798", "kind": "video", "title": "Green flagi u psychologa", "desc": "Co robi dobry psycholog, a czego unika."},
+    {"id": "7686078652345371926", "kind": "video", "title": "Jesteś u psychologa, a on…", "desc": "Dwie wersje tej samej wizyty: dobra i zła."},
+    {"id": "7678352759426649366", "kind": "video", "title": "Czy psycholog może przerwać klientowi?", "desc": ""},
+    {"id": "7685520405708279062", "kind": "video", "title": "Dlaczego nikt nie słucha Twoich rad?", "desc": "O odruchu naprawiania, z mojej ulubionej książki."}
+  ]},
+  {"group": "Myśli, lęk i ADHD", "films": [
+    {"id": "7689131925272792342", "kind": "video", "title": "Ćwiczenie na myśl „jestem do niczego”", "desc": "Defuzja z terapii ACT, czyli jak złapać dystans do własnej myśli."},
+    {"id": "7665486789469031702", "kind": "video", "title": "Jak przestać przejmować się problemami", "desc": "Technika przewartościowania na przykładzie starej przypowieści."},
+    {"id": "7667968329499299094", "kind": "photo", "title": "Myśli, które nie chcą zniknąć", "desc": "Karuzela o natrętnych myślach, otwiera się w TikToku."},
+    {"id": "7665384366608092438", "kind": "video", "title": "Przepraszasz za wszystko?", "desc": "Skąd się bierze ten odruch i co powiedzieć zamiast przeprosin."},
+    {"id": "7670142976663784726", "kind": "video", "title": "Czy na pewno masz ADHD?", "desc": "Dlaczego po kilku filmach w sieci łatwo znaleźć u siebie objawy, których nie ma."},
+    {"id": "7708481319927418134", "kind": "video", "title": "Maskowanie w ADHD", "desc": "Badanie z 2026 roku o tym, jak dorośli z ADHD ukrywają się przed innymi."},
+    {"id": "7659055988296813826", "kind": "photo", "title": "Depresja i ADHD jednocześnie", "desc": "Karuzela z badania o współwystępowaniu objawów, otwiera się w TikToku."},
+    {"id": "7662506737441803542", "kind": "video", "title": "Czy psycholog boi się kamery?", "desc": "Strach przed oceną i oswajanie się z nową sytuacją."}
+  ]},
+  {"group": "Relacje", "films": [
+    {"id": "7671669406354705686", "kind": "video", "title": "Masz styl lękowo-ambiwalentny?", "desc": "Trzy główne cechy i mechanizm push-pull."},
+    {"id": "7675848185763482913", "kind": "photo", "title": "Styl lękowo-ambiwalentny: wnioski z badań", "desc": "Karuzela, otwiera się w TikToku."},
+    {"id": "7676520271708310817", "kind": "photo", "title": "Styl unikowy: wnioski z dwóch badań", "desc": "Karuzela, otwiera się w TikToku."},
+    {"id": "7671066985974861078", "kind": "video", "title": "Jedno „przepraszam” nie naprawi kłótni", "desc": "Według Johna Gottmana jedno spięcie równoważy dopiero pięć dobrych momentów."},
+    {"id": "7663159577160060182", "kind": "video", "title": "Dlaczego czekasz na wiadomość od kogoś, kto Cię rani?", "desc": "O wzmocnieniu nieregularnym w toksycznej relacji."},
+    {"id": "7679138529846349078", "kind": "video", "title": "DARVO, czyli jak przepraszasz za cudze błędy", "desc": "Strategia manipulacji, która odwraca role."},
+    {"id": "7668442569495416066", "kind": "video", "title": "Wygasły emocje w związku?", "desc": "Trzy kroki na podstawie modelu prof. Bogdana Wojciszke."},
+    {"id": "7664969702069816598", "kind": "video", "title": "Czy przeciwieństwa się przyciągają?", "desc": "Co badania mówią o podobieństwie w parach."},
+    {"id": "7685044671172693270", "kind": "video", "title": "Jak przyjaciele zostają parą", "desc": ""},
+    {"id": "7659497595844250902", "kind": "video", "title": "Sześć rodzajów miłości", "desc": "Który dominuje u Ciebie? Na podstawie badania z 1986 roku."}
+  ]},
+  {"group": "Nauka i studia", "films": [
+    {"id": "7668837890364902678", "kind": "video", "title": "Jak przygotować się do obrony", "desc": "Trzy techniki: struktura odpowiedzi, symulowanie stresu i fiszki."},
+    {"id": "7692485760334712086", "kind": "video", "title": "„Jestem humanistką, matma nie dla mnie”", "desc": "Jak uprzedzenia nauczycieli wpływają na wyniki z matematyki."},
+    {"id": "7688086079194369302", "kind": "video", "title": "Dlaczego telefon zabija kreatywność", "desc": "Dwa badania z 2014 roku o nudzie i byciu sam na sam z myślami."},
+    {"id": "7698021258243443970", "kind": "video", "title": "Czego nie mówią na studiach psychologicznych", "desc": "Jak zacząć i jak skończyć sesję, trzeba ogarnąć samemu."},
+    {"id": "7675771035559431446", "kind": "video", "title": "Moment ze studiów, który zmienił to, jak patrzę na ludzi", "desc": ""}
+  ]},
+  {"group": "Ciekawostki z badań", "films": [
+    {"id": "7687978148591357206", "kind": "video", "title": "Introwertyzm a nieśmiałość", "desc": "Czy to jest to samo?"},
+    {"id": "7688071838093659414", "kind": "video", "title": "Sześć rzeczy, które dają charyzmę", "desc": "Na podstawie badania z 2011 roku."},
+    {"id": "7663865757599632662", "kind": "video", "title": "Ocena zdjęcia w 0,1 sekundy", "desc": "Dlaczego szukamy w twarzy ciepła i sprawczości."},
+    {"id": "7680536591521254658", "kind": "video", "title": "Obcy ludzie przez godzinę w całkowitej ciemności", "desc": "Eksperyment z 1973 roku."},
+    {"id": "7677639319208627458", "kind": "video", "title": "Przeciw empatii", "desc": "Argumenty z książki Paula Blooma."}
+  ]}
+]

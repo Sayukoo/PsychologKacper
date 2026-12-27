@@ -2,8 +2,7 @@
  * Kacper Kulesza - Psycholog | Main Layout & UI JavaScript
  *
  * Navigation drawer, FAQ accordion, privacy policy toggle, cookie bar,
- * spotlight cards, scroll progress, scrollspy, back-to-top and the
- * scroll-reveal engine.
+ * scrollspy, back-to-top, copy buttons and the materials dialog.
  */
 
 'use strict';
@@ -15,13 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initFaqAccordion();
   initPrivacyToggle();
   initCookieBar();
-  initSpotlight();
-  initScrollReveal();
-  initHeaderState();
-  initScrollProgress();
   initBackToTop();
   initScrollSpy();
-  initStepsLine();
   initCopyButtons();
   initMaterialModal();
   initPromptToggle();
@@ -168,7 +162,7 @@ function initPrivacyToggle() {
   toggleBtn.addEventListener('click', () => {
     const willOpen = !privacyContent.classList.contains('open');
     privacyContent.classList.toggle('open', willOpen);
-    if (privacyChevron) privacyChevron.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    if (privacyChevron) privacyChevron.textContent = willOpen ? '−' : '+';
     toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
   });
 }
@@ -202,179 +196,8 @@ function initCookieBar() {
       localStorage.setItem('kk-cookies-ok', '1');
     } catch (e) { /* nothing we can do */ }
 
-    cookieBar.classList.add('is-leaving');
-    window.setTimeout(() => { cookieBar.style.display = 'none'; }, 380);
+    cookieBar.style.display = 'none';
   });
-}
-
-/* ==========================================================================
-   Spotlight cursor follower on interactive cards
-   ========================================================================== */
-
-function initSpotlight() {
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-  const selector = [
-    '.spotlight-card',
-    '.test-preview-card',
-    '.test-hub-card',
-    '.price-box-featured',
-    '.price-box-plain',
-    '.contact-quick-card',
-    '.contact-form-card',
-    '.material-card',
-    '.materials-hub-card'
-  ].join(', ');
-
-  let pending = null;
-
-  const apply = () => {
-    if (!pending) return;
-    const { card, x, y } = pending;
-    pending = null;
-    card.style.setProperty('--mouse-x', `${x}px`);
-    card.style.setProperty('--mouse-y', `${y}px`);
-  };
-
-  document.addEventListener('mousemove', (e) => {
-    const card = e.target.closest ? e.target.closest(selector) : null;
-    if (!card) return;
-
-    const rect = card.getBoundingClientRect();
-    const wasIdle = pending === null;
-    pending = { card, x: e.clientX - rect.left, y: e.clientY - rect.top };
-    if (wasIdle) window.requestAnimationFrame(apply);
-  }, { passive: true });
-}
-
-/* ==========================================================================
-   Scroll reveal engine
-   ==========================================================================
-   Failure mode this guards against: with a plain IntersectionObserver, an
-   anchor jump (#faq) or a fast wheel flick can move whole sections past the
-   viewport between observer callbacks, leaving them stuck at opacity 0 —
-   i.e. a blank page. Every reveal therefore has three independent ways to
-   fire: the observer, a scroll/resize sweep, and a hard timeout.
-   ========================================================================== */
-
-const REVEAL_SELECTOR = [
-  '.section-tag',
-  '.section h2',
-  '.two-col-grid > div',
-  '.quote-highlight',
-  '.competence-pill',
-  '.step-card',
-  '.test-preview-card',
-  '.material-card',
-  '.price-box-featured',
-  '.price-box-plain',
-  '.faq-item',
-  '.contact-quick-card',
-  '.contact-form-card',
-  '.materials-hub-card'
-].join(', ');
-
-function initScrollReveal() {
-  const elements = Array.from(document.querySelectorAll(REVEAL_SELECTOR));
-  if (!elements.length) return;
-
-  const revealAll = () => elements.forEach(el => el.classList.add('is-revealed'));
-
-  if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
-    revealAll();
-    return;
-  }
-
-  // Stagger siblings so groups cascade instead of popping in together.
-  const groupCounters = new Map();
-  elements.forEach(el => {
-    el.classList.add('reveal-on-scroll');
-    const parent = el.parentElement || document.body;
-    const index = groupCounters.get(parent) || 0;
-    groupCounters.set(parent, index + 1);
-    el.style.setProperty('--reveal-delay', `${Math.min(index, 6) * 75}ms`);
-  });
-
-  const reveal = (el) => {
-    if (el.classList.contains('is-revealed')) return;
-    el.classList.add('is-revealed');
-    observer.unobserve(el);
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) reveal(entry.target);
-    });
-  }, {
-    root: null,
-    rootMargin: '0px 0px -6% 0px',
-    threshold: 0
-  });
-
-  elements.forEach(el => observer.observe(el));
-
-  // Safety sweep: anything already scrolled past or into view gets revealed
-  // even if the observer never fired for it.
-  const sweep = () => {
-    const limit = window.innerHeight * 0.96;
-    let remaining = 0;
-    elements.forEach(el => {
-      if (el.classList.contains('is-revealed')) return;
-      if (el.getBoundingClientRect().top < limit) reveal(el);
-      else remaining++;
-    });
-    if (remaining === 0) {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    }
-  };
-
-  const onScroll = rafThrottle(sweep);
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  window.addEventListener('hashchange', () => window.setTimeout(sweep, 60));
-  window.addEventListener('load', sweep);
-
-  // First pass after layout settles (fonts, images, anchor jump).
-  window.requestAnimationFrame(() => window.requestAnimationFrame(sweep));
-  window.setTimeout(sweep, 350);
-
-  // Last resort: never leave content invisible.
-  window.setTimeout(revealAll, 4000);
-}
-
-/* ==========================================================================
-   Header elevation on scroll
-   ========================================================================== */
-
-function initHeaderState() {
-  const header = document.querySelector('.site-header');
-  if (!header) return;
-
-  const update = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
-  update();
-  window.addEventListener('scroll', rafThrottle(update), { passive: true });
-}
-
-/* ==========================================================================
-   Scroll progress bar
-   ========================================================================== */
-
-function initScrollProgress() {
-  const bar = document.querySelector('.scroll-progress__bar');
-  if (!bar) return;
-
-  const update = () => {
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    bar.style.transform = `scaleX(${ratio})`;
-  };
-
-  update();
-  window.addEventListener('scroll', rafThrottle(update), { passive: true });
-  window.addEventListener('resize', rafThrottle(update), { passive: true });
 }
 
 /* ==========================================================================
@@ -450,31 +273,6 @@ function initScrollSpy() {
 }
 
 /* ==========================================================================
-   "Jak pracujemy" connector line draws itself when the steps scroll in
-   ========================================================================== */
-
-function initStepsLine() {
-  const line = document.querySelector('.steps-line');
-  if (!line) return;
-
-  if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
-    line.classList.add('is-drawn');
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      line.classList.add('is-drawn');
-      obs.disconnect();
-    });
-  }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-
-  observer.observe(line.parentElement || line);
-  window.setTimeout(() => line.classList.add('is-drawn'), 4000);
-}
-
-/* ==========================================================================
    Copy to clipboard utility (materials, prompts, snippets)
    ========================================================================== */
 
@@ -524,12 +322,7 @@ function initCopyButtons() {
             b.setAttribute('data-original-html', b.innerHTML);
           }
           b.classList.add('is-copied');
-          b.innerHTML = `
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-            <span>Skopiowano!</span>
-          `;
+          b.textContent = 'Skopiowano';
 
           if (b._copyTimer) clearTimeout(b._copyTimer);
           b._copyTimer = setTimeout(() => {
@@ -574,7 +367,7 @@ function initMaterialModal() {
       toggleBtn.setAttribute('aria-expanded', 'false');
       toggleBtn.classList.remove('is-expanded');
       const textSpan = toggleBtn.querySelector('.toggle-text');
-      if (textSpan) textSpan.textContent = 'Pokaż treść promptu (opcjonalnie)';
+      if (textSpan) textSpan.textContent = 'Pokaż treść promptu';
     }
   };
 
@@ -626,7 +419,7 @@ function initPromptToggle() {
       toggleBtn.setAttribute('aria-expanded', 'false');
       toggleBtn.classList.remove('is-expanded');
       const textSpan = toggleBtn.querySelector('.toggle-text');
-      if (textSpan) textSpan.textContent = 'Pokaż treść promptu (opcjonalnie)';
+      if (textSpan) textSpan.textContent = 'Pokaż treść promptu';
     } else {
       collapseEl.style.display = 'block';
       toggleBtn.setAttribute('aria-expanded', 'true');

@@ -1,136 +1,69 @@
 /* ==========================================================================
-   Buttons, Badges, Pills & Global Interactive Utilities
+   Przyciski, etykiety, pasek cookies
    ========================================================================== */
 
-.btn-cta {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
+/* Pomarańczowy = zapis na rozmowę i główna czynność na stronie */
+.btn-cta,
+.btn-outline {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  background: var(--gradient-cta);
-  background-size: 180% 100%;
-  color: #FFFFFF !important;
-  font-size: 0.875rem;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--brand-orange);
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  padding: 11px 20px;
-  border-radius: 12px;
-  flex-shrink: 0;
-  border: none;
+  line-height: 1.35;
   cursor: pointer;
-  box-shadow: var(--shadow-cta);
-  transition: transform 0.24s var(--ease-out-back), box-shadow 0.24s ease, background-position 0.5s ease;
+  flex-shrink: 0;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
-.btn-cta > * { position: relative; z-index: 1; }
-
-.btn-cta::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -55%;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
-  transform: translateX(0) skewX(-18deg);
-  pointer-events: none;
-  animation: ccShine 4.5s ease-in-out infinite;
+.btn-cta {
+  background: var(--brand-orange);
+  color: var(--color-text-main) !important;
 }
 
 .btn-cta:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-cta-hover);
-  background-position: 100% 50%;
+  background: var(--brand-yellow);
+  border-color: var(--brand-yellow);
 }
 
-.btn-cta:active {
-  transform: translateY(0) scale(0.98);
-  box-shadow: var(--shadow-cta);
-}
-
-.btn-cta:disabled {
-  opacity: 0.7;
-  cursor: progress;
-  transform: none;
-}
-
-.btn-cta-lg {
-  padding: 8px 8px 8px 30px;
-  border-radius: 999px;
-  font-size: 1.0625rem;
-  gap: 16px;
-}
-
-.btn-cta-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: transform 0.28s var(--ease-out-back);
-}
-
-.btn-cta-lg:hover .btn-cta-icon { transform: translateX(5px) rotate(8deg); }
+.btn-cta:disabled { opacity: 0.7; cursor: progress; }
 
 .btn-outline {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-radius: 12px;
-  border: 1.5px solid var(--color-blue-border);
-  background: rgba(255, 255, 255, 0.7);
+  background: #FFFFFF;
+  border-color: var(--brand-blue);
   color: var(--color-blue);
-  font-weight: 700;
-  font-size: 0.9375rem;
-  cursor: pointer;
-  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease,
-              background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-back),
-              box-shadow var(--dur-fast) ease;
 }
-
-.btn-outline svg { transition: transform 0.24s var(--ease-out-back); }
 
 .btn-outline:hover {
-  border-color: var(--color-blue);
   background: var(--color-blue-subtle);
   color: var(--color-blue-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(28, 134, 238, 0.14);
 }
 
-.btn-outline:hover svg { transform: translateX(4px); }
-.btn-outline:active { transform: translateY(0) scale(0.98); }
+.btn-block { width: 100%; }
 
-.tag-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  background: var(--color-blue-subtle);
-  color: var(--color-blue);
-  border: 1px solid var(--color-blue-border);
+/* Ramka napisów z filmów: biała, z gradientem marki na krawędzi */
+.caption-box {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, var(--brand-gradient) border-box;
+  color: var(--color-text-main);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
-.tag-pill-orange {
-  background: var(--color-orange-subtle);
-  color: var(--color-orange-dark);
-  border-color: var(--color-orange-border);
+/* Zakreślacz w nagłówku */
+.mark {
+  background: linear-gradient(var(--brand-yellow), var(--brand-yellow)) 0 88% / 100% 38% no-repeat;
+  color: inherit;
 }
 
-/* --------------------------------------------------------------------------
-   Cookie bar
-   -------------------------------------------------------------------------- */
 .cookie-bar-container {
   position: fixed;
   bottom: 0;
@@ -143,131 +76,38 @@
 
 .cookie-bar {
   position: fixed;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
-  max-width: 580px;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  max-width: 600px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #FFFFFF;
   border: 1px solid var(--color-blue-border);
-  border-radius: 16px;
-  padding: 16px 20px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px 14px 18px;
+  box-shadow: 0 8px 24px rgba(26, 34, 44, 0.12);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   pointer-events: auto;
-  animation: cookieIn 0.6s var(--ease-out-expo) 0.6s both;
-}
-
-.cookie-bar-container.is-leaving .cookie-bar {
-  animation: cookieOut 0.35s var(--ease-in-out-soft) both;
-}
-
-@keyframes cookieIn {
-  from { opacity: 0; transform: translateY(120%); }
-  to   { opacity: 1; transform: none; }
-}
-
-@keyframes cookieOut {
-  from { opacity: 1; transform: none; }
-  to   { opacity: 0; transform: translateY(120%); }
 }
 
 .cookie-bar p {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: var(--color-text-main);
-  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .btn-cookie-accept {
-  padding: 8px 16px;
-  border-radius: 10px;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
   background: var(--color-blue);
   color: #FFFFFF;
   border: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-back), box-shadow var(--dur-fast) ease;
 }
 
-.btn-cookie-accept:hover {
-  background: var(--color-blue-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(28, 134, 238, 0.3);
-}
-
-.btn-cookie-accept:active { transform: translateY(0) scale(0.97); }
-
-/* --------------------------------------------------------------------------
-   Glassmorphism spotlight cursor follower on interactive cards
-   -------------------------------------------------------------------------- */
-.spotlight-card,
-.test-preview-card,
-.test-hub-card,
-.price-box-featured,
-.price-box-plain,
-.contact-quick-card,
-.contact-form-card,
-.material-card,
-.materials-hub-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.spotlight-card::before,
-.test-preview-card::before,
-.test-hub-card::before,
-.price-box-featured::before,
-.price-box-plain::before,
-.contact-quick-card::before,
-.contact-form-card::before,
-.material-card::before,
-.materials-hub-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(28, 134, 238, 0.16), transparent 72%);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  z-index: 0;
-}
-
-.spotlight-card:hover::before,
-.test-preview-card:hover::before,
-.test-hub-card:hover::before,
-.price-box-featured:hover::before,
-.price-box-plain:hover::before,
-.contact-quick-card:hover::before,
-.contact-form-card:hover::before,
-.material-card:hover::before,
-.materials-hub-card:hover::before {
-  opacity: 1;
-}
-
-/* The spotlight is a background layer — content must always sit above it. */
-.spotlight-card > *,
-.test-preview-card > *,
-.test-hub-card > *,
-.price-box-featured > *,
-.price-box-plain > *,
-.contact-quick-card > *,
-.contact-form-card > *,
-.material-card > *,
-.materials-hub-card > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Orange-tinted spotlight for the featured price card */
-.price-box-featured::before {
-  background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 122, 41, 0.18), transparent 72%);
-}
+.btn-cookie-accept:hover { background: var(--color-blue-dark); }

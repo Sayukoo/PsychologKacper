@@ -3,39 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Darmowe Materiały i Narzędzia | Kacper Kulesza – Psycholog</title>
-  <meta name="description" content="Darmowe karty pracy, ćwiczenia i praktyczne schematy psychologiczne rozwijane wraz z publikacją materiałów na social media. Kacper Kulesza – Psycholog.">
+  <title>Darmowe materiały: filmy i prompt do obrony | Kacper Kulesza, psycholog</title>
+  <meta name="description" content="Krótkie filmy psychologa o relacjach, emocjach, pracy i terapii oraz gotowy prompt, który pomaga przygotować się do obrony pracy dyplomowej.">
   <link rel="canonical" href="https://psychologkacper.pl/materialy.html">
   
   <!-- Open Graph -->
-  <meta property="og:title" content="Darmowe Materiały i Narzędzia – Kacper Kulesza">
-  <meta property="og:description" content="Praktyczne narzędzia psychologiczne, karty pracy i ćwiczenia z materiałów wideo zebrane w jednym miejscu.">
+  <meta property="og:title" content="Darmowe materiały – Kacper Kulesza, psycholog">
+  <meta property="og:description" content="Krótkie filmy o psychologii i prompt do nauki przed obroną.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://psychologkacper.pl/materialy.html">
   <meta property="og:image" content="https://psychologkacper.pl/images/og-image.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231C86EE'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='16' font-weight='800' fill='white' text-anchor='middle'%3EKK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <!-- Fonts & Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=4.0">
-  <link rel="stylesheet" href="css/materials.css?v=3.1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=6.0">
 </head>
 <body style="min-height: 100vh; display: flex; flex-direction: column;">
 
   <a href="#main-content" class="skip-link">Przejdź do treści</a>
-  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar"></div></div>
 
-  <!-- Sticky Header -->
   <header class="site-header">
     <div class="nav-shell">
-      <a href="index.html" class="brand-link">
-        <span class="brand-logo">KK</span>
-        <span class="brand-text">Kacper Kulesza <span class="dot">·</span> psycholog</span>
-      </a>
+      <a href="index.html" class="brand-link"><span class="brand-logo" aria-hidden="true">KK</span><span>Kacper Kulesza <span class="brand-role">psycholog</span></span></a>
       <nav class="nav-links" aria-label="Główna nawigacja">
         <a href="index.html#o-mnie" class="nav-link">O mnie</a>
         <a href="index.html#w-czym-pomagam" class="nav-link">W czym pomagam</a>
@@ -45,12 +39,7 @@
         <a href="materialy.html" class="nav-link active">Materiały</a>
         <a href="kontakt.html" class="nav-link">Kontakt</a>
       </nav>
-      <a href="https://calendly.com/kacperkulesza/15min" target="_blank" rel="noopener" class="btn-cta desktop-nav-cta">
-        Konsultacja 15 min
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M13 6l6 6-6 6"></path></svg>
-      </a>
-      
-      <!-- Minimalist Mobile Hamburger Button -->
+      <a href="index.html#kontakt" class="btn-cta desktop-nav-cta">Umów 15 minut</a>
       <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Otwórz menu" aria-expanded="false">
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
@@ -59,201 +48,157 @@
     </div>
   </header>
 
-  <!-- Backdrop Overlay -->
   <div id="mobile-backdrop" class="mobile-backdrop"></div>
 
-  <!-- Fullscreen Mobile Drawer Menu -->
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="mobile-drawer-header">
-      <div class="brand-link">
-        <span class="brand-logo">KK</span>
-        <span class="brand-text">Kacper Kulesza <span class="dot">·</span> psycholog</span>
-      </div>
+      <span class="brand-link"><span class="brand-logo" aria-hidden="true">KK</span><span>Kacper Kulesza <span class="brand-role">psycholog</span></span></span>
       <button id="mobile-drawer-close" class="mobile-drawer-close" aria-label="Zamknij menu">✕</button>
     </div>
 
     <nav class="mobile-nav-links" aria-label="Nawigacja mobilna">
-      <a href="index.html" class="mobile-nav-link">
-        <span>Strona główna</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="index.html#o-mnie" class="mobile-nav-link">
-        <span>O mnie</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="index.html#w-czym-pomagam" class="mobile-nav-link">
-        <span>W czym pomagam</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="index.html#cennik" class="mobile-nav-link">
-        <span>Cennik</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="testy.html" class="mobile-nav-link">
-        <span>Testy psychologiczne</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="poradnik/" class="mobile-nav-link">
-        <span>Poradnik</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="materialy.html" class="mobile-nav-link active">
-        <span>Darmowe materiały</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="index.html#faq" class="mobile-nav-link">
-        <span>Częste pytania (FAQ)</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="kontakt.html" class="mobile-nav-link">
-        <span>Kontakt</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
+      <a href="index.html" class="mobile-nav-link">Strona główna</a>
+      <a href="index.html#o-mnie" class="mobile-nav-link">O mnie</a>
+      <a href="index.html#w-czym-pomagam" class="mobile-nav-link">W czym pomagam</a>
+      <a href="index.html#cennik" class="mobile-nav-link">Cennik</a>
+      <a href="testy.html" class="mobile-nav-link">Testy psychologiczne</a>
+      <a href="poradnik/" class="mobile-nav-link">Poradnik</a>
+      <a href="materialy.html" class="mobile-nav-link active">Darmowe materiały</a>
+      <a href="index.html#faq" class="mobile-nav-link">Częste pytania (FAQ)</a>
+      <a href="kontakt.html" class="mobile-nav-link">Kontakt</a>
     </nav>
 
-    <a href="https://calendly.com/kacperkulesza/15min" target="_blank" rel="noopener" class="btn-cta" style="margin-top: 24px; padding: 14px 20px; font-size: 1rem; justify-content: center; width: 100%; text-align: center; box-sizing: border-box;">
-      Zarezerwuj konsultację 15 min
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M13 6l6 6-6 6"></path></svg>
-    </a>
+    <a href="index.html#kontakt" class="btn-cta btn-block">Umów bezpłatne 15 minut</a>
+
+    <div class="mobile-drawer-contact">
+      <a href="tel:+48572450606">572 450 606</a>
+      <a href="mailto:kackul17@gmail.com">kackul17@gmail.com</a>
+    </div>
   </div>
 
-  <!-- Main Materials Content -->
-  <main id="main-content" class="section" style="flex: 1; padding: 44px 0 80px;">
-    <div class="bg-blob" style="top: -60px; right: -200px; width: 800px; height: 640px; background: radial-gradient(46% 48% at 50% 44%, rgba(28,134,238,.24) 0%, rgba(28,134,238,0) 74%), radial-gradient(40% 42% at 30% 66%, rgba(255,197,66,.2) 0%, rgba(255,197,66,0) 74%);"></div>
-    <div class="bg-blob" style="bottom: 40px; left: -220px; width: 720px; height: 580px; background: radial-gradient(50% 50% at 50% 50%, rgba(255,122,41,.18) 0%, rgba(255,122,41,0) 74%);"></div>
+  <main id="main-content" style="flex: 1;">
+    <section class="section">
+      <div class="container">
+        <div class="page-head">
+          <h1>Darmowe materiały</h1>
+          <p>Krótkie filmy o psychologii i narzędzie do nauki przed obroną.</p>
+        </div>
+      </div>
+    </section>
 
-    <div class="container materials-hub-container">
-      <span class="section-tag">Baza wiedzy i materiałów</span>
-      <h1 style="font-size: 2.85rem; line-height: 1.1; letter-spacing: -0.035em; margin-bottom: 32px;">Darmowe materiały i narzędzia</h1>
-
-      <!-- Materials Grid (Xiaomi-Style Minimalist Cards) -->
-      <div class="materials-grid">
-        
-        <!-- Tile 1: Prompt AI pod obronę (Xiaomi Minimalist Style) -->
-        <div class="material-card" role="button" tabindex="0" data-open-modal="#defense-prompt-modal" aria-haspopup="dialog" aria-label="Audiobook do obrony (licencjat / magisterka)">
-          <div class="material-card-top-clean">
-            <span class="tag-pill tag-pill-orange">Licencjat / Magisterka</span>
-            <span class="tag-pill">AI Prompt</span>
+    <section id="obrona" class="section">
+      <div class="container split">
+        <div class="split-head">
+          <h2>Audiobook do obrony</h2>
+          <p>Licencjat i magisterka.</p>
+        </div>
+        <div class="stack">
+          <p>Gotowy prompt do Gemini Notebook. Wklejasz go razem ze swoimi materiałami i pytaniem, a dostajesz skrypt rozmowy, która przygotowuje do odpowiedzi przed komisją.</p>
+          <div class="action-row">
+            <button type="button" class="btn-cta" data-open-modal="#defense-prompt-modal" aria-haspopup="dialog">Otwórz prompt</button>
+            <a href="poradnik/stres-przed-obrona.html" class="text-link">Jak przygotować się do obrony</a>
           </div>
+          <p>Pracuję też nad kolejnymi rzeczami: kołem emocji, schematem stawiania granic i kartami pracy o stresie.</p>
+        </div>
+      </div>
+    </section>
 
-          <h3 class="material-card-title-clean">Audiobook do obrony</h3>
-
-          <!-- Xiaomi-Style 3 Feature Circles -->
-          <div class="xiaomi-card-features">
-            <div class="xiaomi-feature-col">
-              <div class="xiaomi-circle-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                </svg>
-              </div>
-              <span class="xiaomi-feature-label">Obrona ustna</span>
-              <span class="xiaomi-feature-sub">Pytania komisji</span>
+    <section id="filmy" class="section section-tinted" data-films>
+      <div class="container">
+        <div class="page-head" style="margin-bottom: 36px;">
+          <h2>Filmy z TikToka</h2>
+          <p>Kliknij tytuł, żeby obejrzeć. Nowe filmy pojawiają się na profilu <a href="https://www.tiktok.com/@psycholog.kacper" target="_blank" rel="me noopener" class="text-link">@psycholog.kacper</a>.</p>
+        </div>
+        <div class="films">
+          <div class="films-side">
+            <div class="film-player">
+              <a class="film-poster" href="https://www.tiktok.com/@psycholog.kacper/video/7702129021672328470" data-film="7702129021672328470" data-title="Ile sesji trzeba, żeby coś się zmieniło?">
+                <span class="film-poster-title">Ile sesji trzeba, żeby coś się zmieniło?</span>
+                <span class="film-poster-action">Odtwórz film</span>
+              </a>
             </div>
-
-            <div class="xiaomi-feature-col">
-              <div class="xiaomi-circle-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
-              </div>
-              <span class="xiaomi-feature-label">Gemini AI</span>
-              <span class="xiaomi-feature-sub">Notebook LM</span>
-            </div>
-
-            <div class="xiaomi-feature-col">
-              <div class="xiaomi-circle-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-                </svg>
-              </div>
-              <span class="xiaomi-feature-label">Audiobook</span>
-              <span class="xiaomi-feature-sub">Podcast ze skryptu</span>
-            </div>
+            <p class="film-note">Film wczytuje się z TikToka dopiero po kliknięciu.</p>
           </div>
-
-          <div class="material-card-footer-clean">
-            <span class="xiaomi-card-btn">
-              <span>Otwórz prompt</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
-            </span>
+          <div>
+            <!-- filmy:start (generowane przez tools/build.py z tools/content/filmy.json) -->
+            <div class="film-group">
+              <h3>Rozmowa z psychologiem</h3>
+              <ul class="film-list">
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7702129021672328470" data-film="7702129021672328470"><span class="film-title">Ile sesji trzeba, żeby coś się zmieniło?</span><span class="film-desc">Dwa badania o tym, ile spotkań potrzeba do poprawy.</span></a><a class="film-article text-link" href="poradnik/ile-sesji-u-psychologa.html">Artykuł: Ile sesji u psychologa potrzeba?</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7687617528520002838" data-film="7687617528520002838"><span class="film-title">Czy psycholog czyta Cię jak otwartą książkę?</span><span class="film-desc">Co psycholog naprawdę myśli podczas sesji.</span></a><a class="film-article text-link" href="poradnik/dobry-psycholog.html">Artykuł: Jak rozpoznać dobrego psychologa?</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7700634643128683798" data-film="7700634643128683798"><span class="film-title">Green flagi u psychologa</span><span class="film-desc">Co robi dobry psycholog, a czego unika.</span></a><a class="film-article text-link" href="poradnik/dobry-psycholog.html">Artykuł: Jak rozpoznać dobrego psychologa?</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7686078652345371926" data-film="7686078652345371926"><span class="film-title">Jesteś u psychologa, a on…</span><span class="film-desc">Dwie wersje tej samej wizyty: dobra i zła.</span></a><a class="film-article text-link" href="poradnik/dobry-psycholog.html">Artykuł: Jak rozpoznać dobrego psychologa?</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7678352759426649366" data-film="7678352759426649366"><span class="film-title">Czy psycholog może przerwać klientowi?</span></a><a class="film-article text-link" href="poradnik/dobry-psycholog.html">Artykuł: Jak rozpoznać dobrego psychologa?</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7685520405708279062" data-film="7685520405708279062"><span class="film-title">Dlaczego nikt nie słucha Twoich rad?</span><span class="film-desc">O odruchu naprawiania, z mojej ulubionej książki.</span></a><a class="film-article text-link" href="poradnik/dobry-psycholog.html">Artykuł: Jak rozpoznać dobrego psychologa?</a></li>
+              </ul>
+            </div>
+            <div class="film-group">
+              <h3>Myśli, lęk i ADHD</h3>
+              <ul class="film-list">
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7689131925272792342" data-film="7689131925272792342"><span class="film-title">Ćwiczenie na myśl „jestem do niczego”</span><span class="film-desc">Defuzja z terapii ACT, czyli jak złapać dystans do własnej myśli.</span></a><a class="film-article text-link" href="poradnik/natretne-mysli.html">Artykuł: Natrętne myśli</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7665486789469031702" data-film="7665486789469031702"><span class="film-title">Jak przestać przejmować się problemami</span><span class="film-desc">Technika przewartościowania na przykładzie starej przypowieści.</span></a><a class="film-article text-link" href="poradnik/natretne-mysli.html">Artykuł: Natrętne myśli</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/photo/7667968329499299094" target="_blank" rel="noopener"><span class="film-title">Myśli, które nie chcą zniknąć</span><span class="film-desc">Karuzela o natrętnych myślach, otwiera się w TikToku.</span></a><a class="film-article text-link" href="poradnik/natretne-mysli.html">Artykuł: Natrętne myśli</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7665384366608092438" data-film="7665384366608092438"><span class="film-title">Przepraszasz za wszystko?</span><span class="film-desc">Skąd się bierze ten odruch i co powiedzieć zamiast przeprosin.</span></a><a class="film-article text-link" href="poradnik/ciagle-przepraszanie.html">Artykuł: Przepraszasz za wszystko?</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7670142976663784726" data-film="7670142976663784726"><span class="film-title">Czy na pewno masz ADHD?</span><span class="film-desc">Dlaczego po kilku filmach w sieci łatwo znaleźć u siebie objawy, których nie ma.</span></a><a class="film-article text-link" href="poradnik/czy-mam-adhd.html">Artykuł: Czy na pewno masz ADHD?</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7708481319927418134" data-film="7708481319927418134"><span class="film-title">Maskowanie w ADHD</span><span class="film-desc">Badanie z 2026 roku o tym, jak dorośli z ADHD ukrywają się przed innymi.</span></a><a class="film-article text-link" href="poradnik/maskowanie-adhd.html">Artykuł: Maskowanie ADHD</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/photo/7659055988296813826" target="_blank" rel="noopener"><span class="film-title">Depresja i ADHD jednocześnie</span><span class="film-desc">Karuzela z badania o współwystępowaniu objawów, otwiera się w TikToku.</span></a><a class="film-article text-link" href="poradnik/czy-mam-adhd.html">Artykuł: Czy na pewno masz ADHD?</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7662506737441803542" data-film="7662506737441803542"><span class="film-title">Czy psycholog boi się kamery?</span><span class="film-desc">Strach przed oceną i oswajanie się z nową sytuacją.</span></a><a class="film-article text-link" href="poradnik/stres-przed-obrona.html">Artykuł: Stres przed obroną pracy</a></li>
+              </ul>
+            </div>
+            <div class="film-group">
+              <h3>Relacje</h3>
+              <ul class="film-list">
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7671669406354705686" data-film="7671669406354705686"><span class="film-title">Masz styl lękowo-ambiwalentny?</span><span class="film-desc">Trzy główne cechy i mechanizm push-pull.</span></a><a class="film-article text-link" href="poradnik/styl-lekowo-ambiwalentny.html">Artykuł: Styl lękowo-ambiwalentny</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/photo/7675848185763482913" target="_blank" rel="noopener"><span class="film-title">Styl lękowo-ambiwalentny: wnioski z badań</span><span class="film-desc">Karuzela, otwiera się w TikToku.</span></a><a class="film-article text-link" href="poradnik/styl-lekowo-ambiwalentny.html">Artykuł: Styl lękowo-ambiwalentny</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/photo/7676520271708310817" target="_blank" rel="noopener"><span class="film-title">Styl unikowy: wnioski z dwóch badań</span><span class="film-desc">Karuzela, otwiera się w TikToku.</span></a><a class="film-article text-link" href="poradnik/styl-unikowy.html">Artykuł: Styl unikowy</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7671066985974861078" data-film="7671066985974861078"><span class="film-title">Jedno „przepraszam” nie naprawi kłótni</span><span class="film-desc">Według Johna Gottmana jedno spięcie równoważy dopiero pięć dobrych momentów.</span></a><a class="film-article text-link" href="poradnik/klotnie-w-zwiazku.html">Artykuł: Ciągłe kłótnie w związku</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7663159577160060182" data-film="7663159577160060182"><span class="film-title">Dlaczego czekasz na wiadomość od kogoś, kto Cię rani?</span><span class="film-desc">O wzmocnieniu nieregularnym w toksycznej relacji.</span></a><a class="film-article text-link" href="poradnik/toksyczna-relacja.html">Artykuł: Toksyczna relacja: dlaczego trudno odejść?</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7679138529846349078" data-film="7679138529846349078"><span class="film-title">DARVO, czyli jak przepraszasz za cudze błędy</span><span class="film-desc">Strategia manipulacji, która odwraca role.</span></a><a class="film-article text-link" href="poradnik/darvo.html">Artykuł: DARVO, czyli odwracanie winy</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7668442569495416066" data-film="7668442569495416066"><span class="film-title">Wygasły emocje w związku?</span><span class="film-desc">Trzy kroki na podstawie modelu prof. Bogdana Wojciszke.</span></a><a class="film-article text-link" href="poradnik/wygasle-uczucia-w-zwiazku.html">Artykuł: Wygasłe uczucia w związku</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7664969702069816598" data-film="7664969702069816598"><span class="film-title">Czy przeciwieństwa się przyciągają?</span><span class="film-desc">Co badania mówią o podobieństwie w parach.</span></a><a class="film-article text-link" href="poradnik/klotnie-w-zwiazku.html">Artykuł: Ciągłe kłótnie w związku</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7685044671172693270" data-film="7685044671172693270"><span class="film-title">Jak przyjaciele zostają parą</span></a><a class="film-article text-link" href="poradnik/wygasle-uczucia-w-zwiazku.html">Artykuł: Wygasłe uczucia w związku</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7659497595844250902" data-film="7659497595844250902"><span class="film-title">Sześć rodzajów miłości</span><span class="film-desc">Który dominuje u Ciebie? Na podstawie badania z 1986 roku.</span></a><a class="film-article text-link" href="poradnik/wygasle-uczucia-w-zwiazku.html">Artykuł: Wygasłe uczucia w związku</a></li>
+              </ul>
+            </div>
+            <div class="film-group">
+              <h3>Nauka i studia</h3>
+              <ul class="film-list">
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7668837890364902678" data-film="7668837890364902678"><span class="film-title">Jak przygotować się do obrony</span><span class="film-desc">Trzy techniki: struktura odpowiedzi, symulowanie stresu i fiszki.</span></a><a class="film-article text-link" href="poradnik/stres-przed-obrona.html">Artykuł: Stres przed obroną pracy</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7692485760334712086" data-film="7692485760334712086"><span class="film-title">„Jestem humanistką, matma nie dla mnie”</span><span class="film-desc">Jak uprzedzenia nauczycieli wpływają na wyniki z matematyki.</span></a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7688086079194369302" data-film="7688086079194369302"><span class="film-title">Dlaczego telefon zabija kreatywność</span><span class="film-desc">Dwa badania z 2014 roku o nudzie i byciu sam na sam z myślami.</span></a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7698021258243443970" data-film="7698021258243443970"><span class="film-title">Czego nie mówią na studiach psychologicznych</span><span class="film-desc">Jak zacząć i jak skończyć sesję, trzeba ogarnąć samemu.</span></a><a class="film-article text-link" href="poradnik/dobry-psycholog.html">Artykuł: Jak rozpoznać dobrego psychologa?</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7675771035559431446" data-film="7675771035559431446"><span class="film-title">Moment ze studiów, który zmienił to, jak patrzę na ludzi</span></a></li>
+              </ul>
+            </div>
+            <div class="film-group">
+              <h3>Ciekawostki z badań</h3>
+              <ul class="film-list">
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7687978148591357206" data-film="7687978148591357206"><span class="film-title">Introwertyzm a nieśmiałość</span><span class="film-desc">Czy to jest to samo?</span></a><a class="film-article text-link" href="poradnik/niesmialosc-a-introwertyzm.html">Artykuł: Nieśmiałość czy introwertyzm?</a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7688071838093659414" data-film="7688071838093659414"><span class="film-title">Sześć rzeczy, które dają charyzmę</span><span class="film-desc">Na podstawie badania z 2011 roku.</span></a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7663865757599632662" data-film="7663865757599632662"><span class="film-title">Ocena zdjęcia w 0,1 sekundy</span><span class="film-desc">Dlaczego szukamy w twarzy ciepła i sprawczości.</span></a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7680536591521254658" data-film="7680536591521254658"><span class="film-title">Obcy ludzie przez godzinę w całkowitej ciemności</span><span class="film-desc">Eksperyment z 1973 roku.</span></a></li>
+                <li><a class="film-link" href="https://www.tiktok.com/@psycholog.kacper/video/7677639319208627458" data-film="7677639319208627458"><span class="film-title">Przeciw empatii</span><span class="film-desc">Argumenty z książki Paula Blooma.</span></a></li>
+              </ul>
+            </div>
+            <!-- filmy:end -->
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Tile 2: Upcoming materials (Xiaomi Minimalist Style) -->
-        <div class="material-card material-card-upcoming" aria-label="Techniki poznawcze w przygotowaniu">
-          <div class="material-card-top-clean">
-            <span class="tag-pill">W przygotowaniu</span>
-            <span class="tag-pill tag-pill-orange">Narzędzia</span>
+    <section class="section">
+      <div class="container">
+        <div class="cta-band" style="margin-top: 0;">
+          <div>
+            <h2>Wolisz porozmawiać?</h2>
+            <p>Pierwsze 15 minut online jest bezpłatne.</p>
           </div>
-
-          <h3 class="material-card-title-clean">Techniki poznawcze</h3>
-
-          <!-- Xiaomi-Style 3 Feature Circles -->
-          <div class="xiaomi-card-features">
-            <div class="xiaomi-feature-col">
-              <div class="xiaomi-circle-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-                </svg>
-              </div>
-              <span class="xiaomi-feature-label">Koło emocji</span>
-              <span class="xiaomi-feature-sub">Interaktywne</span>
-            </div>
-
-            <div class="xiaomi-feature-col">
-              <div class="xiaomi-circle-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-              </div>
-              <span class="xiaomi-feature-label">Granice</span>
-              <span class="xiaomi-feature-sub">Schemat asertywny</span>
-            </div>
-
-            <div class="xiaomi-feature-col">
-              <div class="xiaomi-circle-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
-              </div>
-              <span class="xiaomi-feature-label">Karty pracy</span>
-              <span class="xiaomi-feature-sub">Stres i emocje</span>
-            </div>
-          </div>
-
-          <div class="material-card-footer-clean">
-            <span class="xiaomi-card-btn is-disabled">
-              <span>Wkrótce dostępne</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            </span>
-          </div>
+          <a href="index.html#kontakt" class="btn-cta">Umów bezpłatne 15 minut</a>
         </div>
-
       </div>
-
-      <!-- Actions -->
-      <div class="materials-actions">
-        <a href="testy.html" class="btn-outline">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="12 8 8 12 12 16 12 8"></polygon></svg>
-          Wykonaj testy psychologiczne
-        </a>
-        <a href="https://calendly.com/kacperkulesza/15min" target="_blank" rel="noopener" class="btn-cta">
-          Bezpłatna konsultacja 15 min
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M13 6l6 6-6 6"></path></svg>
-        </a>
-      </div>
-    </div>
+    </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <!-- foot-sitemap:start (generowane przez tools/build.py) -->
@@ -290,133 +235,56 @@
         <div>
           <h3>Poradnik</h3>
           <ul>
-            <li><a href="poradnik/psycholog-psychoterapeuta-psychiatra-roznice.html">Psycholog, psychoterapeuta czy psychiatra?</a></li>
-            <li><a href="poradnik/jak-wyglada-konsultacja-psychologiczna-online.html">Jak wygląda konsultacja online?</a></li>
-            <li><a href="poradnik/czy-jedna-sesja-u-psychologa-moze-pomoc.html">Czy jedna sesja może pomóc?</a></li>
-            <li><a href="poradnik/natlok-mysli-przed-snem.html">Natłok myśli przed snem – 5 technik</a></li>
-            <li><a href="poradnik/kiedy-isc-do-psychologa.html">Kiedy iść do psychologa?</a></li>
+            <li><a href="poradnik/styl-lekowo-ambiwalentny.html">Styl lękowo-ambiwalentny</a></li>
+            <li><a href="poradnik/natretne-mysli.html">Natrętne myśli</a></li>
+            <li><a href="poradnik/czy-mam-adhd.html">Czy na pewno masz ADHD?</a></li>
+            <li><a href="poradnik/dobry-psycholog.html">Jak rozpoznać dobrego psychologa?</a></li>
+            <li><a href="poradnik/toksyczna-relacja.html">Toksyczna relacja: dlaczego trudno odejść?</a></li>
+            <li><a href="poradnik/ciagle-przepraszanie.html">Przepraszasz za wszystko?</a></li>
             <li><a href="poradnik/">Wszystkie artykuły</a></li>
           </ul>
         </div>
       </nav>
       <!-- foot-sitemap:end -->
       <div class="foot-grid">
-        <span class="brand-logo" style="font-size: 2rem;">KK</span>
-        
+        <strong>Kacper Kulesza, psycholog</strong>
         <div class="foot-contact-links">
-          <a href="tel:+48572450606" class="foot-contact-item">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 4 5.5c0-1.1.9-2 2-2Z"></path></svg>
-            572 450 606
-          </a>
-          <a href="mailto:kackul17@gmail.com" class="foot-contact-item">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg>
-            kackul17@gmail.com
-          </a>
+          <a href="tel:+48572450606">572 450 606</a>
+          <a href="mailto:kackul17@gmail.com">kackul17@gmail.com</a>
+          <a href="https://www.tiktok.com/@psycholog.kacper" target="_blank" rel="me noopener">TikTok</a>
+          <a href="index.html#privacy-toggle-btn">Polityka prywatności</a>
         </div>
-        
-        <div style="text-align: right; font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted);">
-          © 2026 Kacper Kulesza<br>Wszelkie prawa zastrzeżone.
-        </div>
+        <span>© 2026 Kacper Kulesza</span>
       </div>
     </div>
   </footer>
 
-  <!-- Back to top -->
   <button class="back-to-top" type="button" aria-label="Wróć na górę strony">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
   </button>
 
-  <!-- Modal Dialog: Defense Prompt -->
+  <script src="js/main.js?v=6.0"></script>
+  <script src="js/films.js?v=6.0"></script>
+
   <div id="defense-prompt-modal" class="material-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="defense-modal-title">
     <div class="material-modal-box">
-      <!-- Header -->
       <div class="material-modal-header">
-        <div>
-          <div class="material-card-tags" style="margin-bottom: 6px;">
-            <span class="tag-pill">Egzamin dyplomowy</span>
-            <span class="tag-pill tag-pill-orange">Gemini Notebook</span>
-          </div>
-          <h2 id="defense-modal-title" style="margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--color-text-main);">Audiobook do obrony (licencjat / magisterka)</h2>
-        </div>
+        <h2 id="defense-modal-title">Audiobook do obrony</h2>
         <button type="button" class="material-modal-close" data-close-modal aria-label="Zamknij okno">✕</button>
       </div>
-
-      <!-- Body -->
       <div class="material-modal-body">
-        <!-- 3 Quick Steps Grid -->
-        <div class="modal-steps-mini">
-          <div class="modal-step-card">
-            <div class="modal-step-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-            </div>
-            <div class="modal-step-content">
-              <div class="modal-step-title">1. Skopiuj prompt</div>
-              <div class="modal-step-desc">Użyj przycisku poniżej</div>
-            </div>
-          </div>
-
-          <div class="modal-step-card">
-            <div class="modal-step-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <div class="modal-step-content">
-              <div class="modal-step-title">2. Wejdź w Notebook</div>
-              <div class="modal-step-desc"><a href="https://notebook.google.com/" target="_blank" rel="noopener">notebook.google.com ↗</a> &rarr; <strong>Podsumowanie</strong></div>
-            </div>
-          </div>
-
-          <div class="modal-step-card">
-            <div class="modal-step-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-              </svg>
-            </div>
-            <div class="modal-step-content">
-              <div class="modal-step-title">3. Wklej i uzupełnij</div>
-              <div class="modal-step-desc">Wklej prompt, wpisz imię i pytanie</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Action buttons row -->
+        <ol class="modal-steps">
+          <li>Skopiuj prompt.</li>
+          <li>Wejdź na <a href="https://notebook.google.com/" target="_blank" rel="noopener" class="text-link">notebook.google.com</a> i otwórz „Podsumowanie”.</li>
+          <li>Wklej prompt, wpisz swoje imię, kierunek i pytanie.</li>
+        </ol>
         <div class="modal-main-actions">
-          <button type="button" class="btn-cta" data-copy-target="#defense-prompt-raw" style="flex: 1; justify-content: center;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            <span>Skopiuj prompt do schowka</span>
-          </button>
-          <a href="https://notebook.google.com/" target="_blank" rel="noopener" class="btn-outline" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-            <span>Otwórz Gemini Notebook</span>
-          </a>
+          <button type="button" class="btn-cta" data-copy-target="#defense-prompt-raw">Skopiuj prompt</button>
+          <a href="https://notebook.google.com/" target="_blank" rel="noopener" class="btn-outline">Otwórz Gemini Notebook</a>
         </div>
-
-        <!-- Optional prompt preview collapse -->
-        <button type="button" class="btn-toggle-prompt" id="toggle-prompt-btn" aria-expanded="false" aria-controls="prompt-preview-collapse">
-          <svg class="chevron-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
-          <span class="toggle-text">Pokaż treść promptu (opcjonalnie)</span>
-        </button>
-
-        <div id="prompt-preview-collapse" class="prompt-preview-collapse" style="display: none;">
-          <div class="modal-prompt-wrapper">
-            <div class="modal-prompt-topbar">
-              <span class="modal-prompt-label">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-                Pełny prompt AI
-              </span>
-              <button type="button" class="btn-copy-modal" data-copy-target="#defense-prompt-raw">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                <span>Kopiuj</span>
-              </button>
-            </div>
-            <pre class="modal-prompt-pre">Działasz jako duet doświadczonych twórców edukacyjnych i ekspertów akademickich:
+        <button type="button" class="btn-toggle-prompt" id="toggle-prompt-btn" aria-expanded="false" aria-controls="prompt-preview-collapse"><span class="toggle-text">Pokaż treść promptu</span></button>
+        <div id="prompt-preview-collapse" style="display: none;">
+          <pre class="modal-prompt-pre">Działasz jako duet doświadczonych twórców edukacyjnych i ekspertów akademickich:
 - **Postać A (Dociekliwa prowadząca):** Zadaje celne, proste pytania w imieniu studenta/studentki ([IMIĘ]), wyłapuje trudne momenty, szuka życiowych intuicji i pilnuje maksymalnej przejrzystości przekazu pod kątem odsłuchu (audiobook).
 - **Postać B (Doświadczony mentor/recenzent):** Tłumaczy mechanizmy w sposób intuicyjny i obrazowy, a następnie natychmiast przekłada je na elegancki, formalny język akademicki akceptowany przez komisję.
 
@@ -444,10 +312,7 @@ Przygotowanie pełnego, angażującego skryptu audiobooka / podcastu edukacyjneg
 - **Imię:** [Wpisz imię, np. Kacper]
 - **Kierunek:** [Wpisz kierunek, np. Psychologia]
 - **Temat / Pytanie egzaminacyjne:** [Wklej treść pytania, np. 27. Zaburzenia osobowości - istota i kryteria rozpoznawania oraz wybrane przykłady]</pre>
-          </div>
         </div>
-
-        <!-- Hidden textarea for clean copy -->
         <textarea id="defense-prompt-raw" readonly style="position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">Działasz jako duet doświadczonych twórców edukacyjnych i ekspertów akademickich:
 - **Postać A (Dociekliwa prowadząca):** Zadaje celne, proste pytania w imieniu studenta/studentki ([IMIĘ]), wyłapuje trudne momenty, szuka życiowych intuicji i pilnuje maksymalnej przejrzystości przekazu pod kątem odsłuchu (audiobook).
 - **Postać B (Doświadczony mentor/recenzent):** Tłumaczy mechanizmy w sposób intuicyjny i obrazowy, a następnie natychmiast przekłada je na elegancki, formalny język akademicki akceptowany przez komisję.
@@ -477,14 +342,7 @@ Przygotowanie pełnego, angażującego skryptu audiobooka / podcastu edukacyjneg
 - **Kierunek:** [Wpisz kierunek, np. Psychologia]
 - **Temat / Pytanie egzaminacyjne:** [Wklej treść pytania, np. 27. Zaburzenia osobowości - istota i kryteria rozpoznawania oraz wybrane przykłady]</textarea>
       </div>
-
-      <!-- Footer -->
-      <div class="material-modal-footer">
-        <button type="button" class="btn-outline" data-close-modal>Zamknij</button>
-      </div>
     </div>
   </div>
-
-  <script src="js/main.js?v=3.1"></script>
 </body>
 </html>

@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Filmy z TikToka: okładka w stylu filmów + odtwarzacz
+   Odtwarzacz wczytuje się dopiero po kliknięciu (js/films.js). Bez JavaScriptu
+   każda pozycja jest zwykłym linkiem do TikToka.
+   ========================================================================== */
+
+.films {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 32px 56px;
+  align-items: start;
+}
+
+.films-side { position: sticky; top: calc(var(--header-offset) + 12px); }
+
+.film-player {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--brand-yellow);
+}
+
+.film-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+
+.film-poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+  color: var(--color-text-main);
+  background: url("../images/kacper-760.webp") 50% 0 / 128% auto no-repeat var(--brand-yellow);
+  background-position: 50% 34px;
+}
+
+.film-poster:hover { color: var(--color-text-main); }
+.film-poster:focus-visible { outline-color: var(--color-text-main); outline-offset: -6px; }
+
+.film-poster-title,
+.film-poster-msg {
+  width: 100%;
+  padding: 12px 14px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, var(--brand-gradient) border-box;
+}
+
+.film-poster-title { font-size: 1.1875rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.film-poster-msg { font-size: 0.875rem; line-height: 1.45; }
+
+.film-poster-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-text-main);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.film-poster:hover .film-poster-action { background: var(--color-blue); }
+
+.film-note { margin-top: 12px; font-size: 0.875rem; line-height: 1.5; color: var(--color-text-muted); }
+
+.film-list { list-style: none; border-top: 1px solid var(--color-line); }
+.film-list li { border-bottom: 1px solid var(--color-line); padding: 15px 0; }
+
+.film-link { display: block; color: var(--color-text-main); }
+.film-title { display: block; font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
+.film-desc { display: block; margin-top: 3px; font-size: 0.9688rem; line-height: 1.5; color: var(--color-text-muted); }
+.film-link:hover .film-title { color: var(--color-blue); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.film-link[aria-current="true"] .film-title { color: var(--color-blue); }
+.film-article { display: inline-block; margin-top: 6px; font-size: 0.9375rem; }
+
+.film-group + .film-group { margin-top: 40px; }
+.film-group h3 { margin-bottom: 12px; font-size: 1.375rem; font-weight: 800; }
+
+@media (max-width: 860px) {
+  .films { grid-template-columns: minmax(0, 1fr); }
+  .films-side { position: static; }
+  .film-player { max-width: 300px; }
+}

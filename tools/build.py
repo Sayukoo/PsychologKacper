@@ -7,7 +7,8 @@ Uruchomienie (z katalogu głównego repozytorium):
 
 Czyta fragmenty z tools/content/*.html (nagłówek <!--META {json} --> + treść HTML)
 i zapisuje gotowe strony w katalogu głównym oraz w poradnik/. Przy okazji
-odświeża sitemap.xml, llms.txt i hub poradnika. Bez zależności zewnętrznych.
+odświeża sitemap.xml, llms.txt, hub poradnika, listę filmów w materialy.html
+(z tools/content/filmy.json) i polecane artykuły na stronie głównej. Bez zależności zewnętrznych.
 
 Strony pisane ręcznie (index, testy, kontakt, materialy) nie są nadpisywane —
 ich nawigację i stopkę utrzymuje się osobno.
@@ -18,7 +19,7 @@ import html
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,7 +45,7 @@ MONTHS = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",
 STATIC_PAGES = [
     {"url": "", "title": "Strona główna", "desc": "Oferta, cennik, FAQ i rezerwacja bezpłatnej 15-minutowej rozmowy wstępnej."},
     {"url": "testy.html", "title": "Testy psychologiczne online", "desc": "Cztery bezpłatne kwestionariusze samooceny: ASRS (ADHD), GAD-7 (lęk), PHQ-9 (depresja), WHO-5 (dobrostan). Wynik od razu, nic nie jest zapisywane."},
-    {"url": "materialy.html", "title": "Darmowe materiały i narzędzia", "desc": "Karty pracy, ćwiczenia i schematy psychologiczne."},
+    {"url": "materialy.html", "title": "Darmowe materiały i narzędzia", "desc": "Krótkie filmy o psychologii z TikToka i narzędzie do nauki przed obroną."},
     {"url": "kontakt.html", "title": "Kontakt", "desc": "Telefon, e-mail i formularz kontaktowy."},
 ]
 
@@ -55,19 +56,27 @@ SECTIONS = {
     "article": {"label": "Poradnik", "crumb": ("Poradnik", "poradnik/")},
 }
 
-ARROW = ('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '
-         'stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M13 6l6 6-6 6"></path></svg>')
-ARROW_WHITE = ARROW.replace('stroke="currentColor"', 'stroke="#FFFFFF"')
-CHEVRON = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
-           'stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>')
-PLUS = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" '
-        'stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>')
-PHONE_SVG = ('<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-             'stroke-linejoin="round"><path d="M6 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 4 5.5c0-1.1.9-2 2-2Z"></path></svg>')
-TIKTOK_SVG = ('<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-              'stroke-linejoin="round"><path d="M14.5 3.5v11a4 4 0 1 1-4-4"></path><path d="M14.5 3.5c.4 2.7 2.2 4.4 5 4.7"></path></svg>')
-MAIL_SVG = ('<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-            'stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg>')
+# Grupy artykułów w poradniku: klucz z pola "group", nazwa, kolejność. Kolor kart: css/sections.css (.is-…).
+GROUPS = [
+    ("relacje", "Relacje"),
+    ("mysli", "Myśli i emocje"),
+    ("adhd", "ADHD"),
+    ("psycholog", "Psycholog i konsultacja"),
+]
+
+ASSET_VERSION = "6.0"  # podbij po zmianie CSS/JS (także w css/style.css i stronach pisanych ręcznie)
+PLUS = ('<svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>')
+
+
+ICON_PLAY = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+             '<path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"></path></svg>')
+
+LOGO = '<span class="brand-logo" aria-hidden="true">KK</span><span>Kacper Kulesza <span class="brand-role">psycholog</span></span>'
+
+BACK_TO_TOP = """  <button class="back-to-top" type="button" aria-label="Wróć na górę strony">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+  </button>"""
 
 
 def esc(text: str) -> str:
@@ -93,7 +102,10 @@ def load_pages() -> list[dict]:
         meta = json.loads(match.group(1))
         meta["body"] = match.group(2).strip()
         meta["source"] = path.name
-        for key in ("slug", "type", "title", "description", "h1", "lead", "card", "updated"):
+        required = ["slug", "type", "title", "description", "h1", "lead", "card", "updated"]
+        if meta.get("type") == "article":
+            required += ["group", "cardDesc"]
+        for key in required:
             if key not in meta:
                 sys.exit(f"{path.name}: brak pola „{key}”")
         if meta["type"] not in SECTIONS:
@@ -103,6 +115,35 @@ def load_pages() -> list[dict]:
         pages.append(meta)
     pages.sort(key=lambda p: (p["order"], p["slug"]))
     return pages
+
+
+def load_films() -> list[dict]:
+    return json.loads((CONTENT / "filmy.json").read_text(encoding="utf-8"))
+
+
+FILMS = {film["id"]: film for group in load_films() for film in group["films"]}
+
+
+def film_url(film: dict) -> str:
+    return f'{TIKTOK}/{film["kind"]}/{film["id"]}'
+
+
+def film_date(film: dict) -> str:
+    """Starsze bity ID posta na TikToku to czas publikacji (UTC)."""
+    return datetime.fromtimestamp(int(film["id"]) >> 32, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+
+
+def page_films(page: dict) -> list[dict]:
+    for film_id in page.get("films", []):
+        if film_id not in FILMS:
+            sys.exit(f'{page["source"]}: filmu {film_id} nie ma w tools/content/filmy.json')
+    return [FILMS[i] for i in page.get("films", [])]
+
+
+def page_image(page: dict) -> str:
+    """Okładka artykułu, jeśli jest w images/poradnik/, w przeciwnym razie wspólna grafika."""
+    name = f'images/poradnik/{Path(page["slug"]).stem}.jpg'
+    return f"{SITE}/{name}" if (ROOT / name).exists() else f"{SITE}/images/og-image.png"
 
 
 def depth_prefix(slug: str) -> str:
@@ -146,26 +187,18 @@ def header_html(r: str, active: str) -> str:
     mobile_links = [("Strona główna", "Strona główna", f"{r}index.html")] + nav_items(r)
     mobile_links.insert(-1, ("FAQ", "Częste pytania (FAQ)", f"{r}index.html#faq"))
     mobile = "\n".join(
-        f'      <a href="{href}" class="mobile-nav-link{" active" if label == active else ""}">\n'
-        f'        <span>{mlabel}</span>\n        {CHEVRON}\n      </a>'
+        f'      <a href="{href}" class="mobile-nav-link{" active" if label == active else ""}">{mlabel}</a>'
         for label, mlabel, href in mobile_links
     )
     return f"""  <a href="#main-content" class="skip-link">Przejdź do treści</a>
-  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar"></div></div>
 
   <header class="site-header">
     <div class="nav-shell">
-      <a href="{r}index.html" class="brand-link">
-        <span class="brand-logo">KK</span>
-        <span class="brand-text">Kacper Kulesza <span class="dot">·</span> psycholog</span>
-      </a>
+      <a href="{r}index.html" class="brand-link">{LOGO}</a>
       <nav class="nav-links" aria-label="Główna nawigacja">
 {desktop}
       </nav>
-      <a href="{r}index.html#kontakt" class="btn-cta desktop-nav-cta">
-        Konsultacja 15 min
-        {ARROW_WHITE}
-      </a>
+      <a href="{r}index.html#kontakt" class="btn-cta desktop-nav-cta">Umów 15 minut</a>
       <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Otwórz menu" aria-expanded="false">
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
@@ -178,10 +211,7 @@ def header_html(r: str, active: str) -> str:
 
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="mobile-drawer-header">
-      <div class="brand-link">
-        <span class="brand-logo">KK</span>
-        <span class="brand-text">Kacper Kulesza <span class="dot">·</span> psycholog</span>
-      </div>
+      <span class="brand-link">{LOGO}</span>
       <button id="mobile-drawer-close" class="mobile-drawer-close" aria-label="Zamknij menu">✕</button>
     </div>
 
@@ -189,17 +219,19 @@ def header_html(r: str, active: str) -> str:
 {mobile}
     </nav>
 
-    <a href="{r}index.html#kontakt" class="btn-cta" style="margin-top: 24px; padding: 14px 20px; font-size: 1rem; justify-content: center; width: 100%; text-align: center; box-sizing: border-box;">
-      Zarezerwuj konsultację 15 min
-      {ARROW_WHITE}
-    </a>
+    <a href="{r}index.html#kontakt" class="btn-cta btn-block">Umów bezpłatne 15 minut</a>
 
     <div class="mobile-drawer-contact">
-      <a href="tel:{PHONE_TEL}" class="mobile-contact-pill">{PHONE_SVG.replace('currentColor', '#1C86EE')} {PHONE_DISPLAY}</a>
-      <a href="mailto:{EMAIL}" class="mobile-contact-pill">{MAIL_SVG.replace('currentColor', '#1C86EE')} {EMAIL}</a>
+      <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
+      <a href="mailto:{EMAIL}">{EMAIL}</a>
     </div>
   </div>
 """
+
+
+def featured(pages: list[dict]) -> list[dict]:
+    """Artykuły polecane na stronie głównej i w stopce: pole "featured" = kolejność."""
+    return sorted((p for p in by_type(pages, "article") if p.get("featured")), key=lambda p: p["featured"])
 
 
 def foot_sitemap_html(pages: list[dict], r: str) -> str:
@@ -211,7 +243,7 @@ def foot_sitemap_html(pages: list[dict], r: str) -> str:
     service += [("Cennik", f"{r}index.html#cennik"), ("Umów bezpłatne 15 minut", f"{r}index.html#kontakt"), ("Kontakt", f"{r}kontakt.html")]
     problems = [(p["card"], f'{r}{p["slug"]}') for p in by_type(pages, "problem")]
     tests = [("Wszystkie testy", f"{r}testy.html")] + [(p["card"], f'{r}{p["slug"]}') for p in by_type(pages, "test")]
-    articles = [(p["card"], f'{r}{p["slug"]}') for p in by_type(pages, "article")]
+    articles = [(p["card"], f'{r}{p["slug"]}') for p in featured(pages)]
     articles.append(("Wszystkie artykuły", f"{r}poradnik/"))
     return (
         '      <!-- foot-sitemap:start (generowane przez tools/build.py) -->\n'
@@ -221,37 +253,32 @@ def foot_sitemap_html(pages: list[dict], r: str) -> str:
     )
 
 
-def footer_html(pages: list[dict], r: str) -> str:
+def footer_html(pages: list[dict], r: str, films: bool = False) -> str:
+    films_js = f'  <script src="{r}js/films.js?v={ASSET_VERSION}"></script>\n' if films else ""
     return f"""  <footer class="site-footer">
     <div class="container">
 {foot_sitemap_html(pages, r)}
       <div class="foot-grid">
-        <span class="brand-logo" style="font-size: 2rem;">KK</span>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <span style="font-size: 0.98rem; font-weight: 700; color: var(--color-text-main);">Kacper Kulesza – psycholog · konsultacje online</span>
-          <div class="foot-contact-links">
-            <a href="tel:{PHONE_TEL}" class="foot-contact-item">{PHONE_SVG} {PHONE_DISPLAY}</a>
-            <a href="mailto:{EMAIL}" class="foot-contact-item">{MAIL_SVG} {EMAIL}</a>
-            <a href="{TIKTOK}" class="foot-contact-item" target="_blank" rel="me noopener">{TIKTOK_SVG} TikTok</a>
-          </div>
+        <strong>Kacper Kulesza, psycholog</strong>
+        <div class="foot-contact-links">
+          <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
+          <a href="mailto:{EMAIL}">{EMAIL}</a>
+          <a href="{TIKTOK}" target="_blank" rel="me noopener">TikTok</a>
+          <a href="{r}index.html#privacy-toggle-btn">Polityka prywatności</a>
         </div>
-        <div style="text-align: right; font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted);">
-          © 2026 Kacper Kulesza<br><a href="{r}index.html#privacy-toggle-btn">Polityka prywatności</a>
-        </div>
+        <span>© 2026 Kacper Kulesza</span>
       </div>
     </div>
   </footer>
 
-  <button class="back-to-top" type="button" aria-label="Wróć na górę strony">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
-  </button>
+{BACK_TO_TOP}
 
-  <script src="{r}js/main.js"></script>
-"""
+  <script src="{r}js/main.js?v={ASSET_VERSION}"></script>
+{films_js}"""
 
 
 def head_html(*, title: str, description: str, canonical: str, r: str, og_type: str, graph: list[dict],
-              extra_meta: str = "") -> str:
+              extra_meta: str = "", image: str = f"{SITE}/images/og-image.png") -> str:
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
     return f"""<!DOCTYPE html>
 <html lang="pl">
@@ -272,14 +299,14 @@ def head_html(*, title: str, description: str, canonical: str, r: str, og_type: 
   <meta property="og:site_name" content="Kacper Kulesza – Psycholog">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
-  <meta property="og:image" content="{SITE}/images/og-image.png">
+  <meta property="og:image" content="{image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="pl_PL">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
-  <meta name="twitter:image" content="{SITE}/images/og-image.png">
+  <meta name="twitter:image" content="{image}">
 
   <script type="application/ld+json">
 {ld}
@@ -287,8 +314,8 @@ def head_html(*, title: str, description: str, canonical: str, r: str, og_type: 
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
-  <link rel="stylesheet" href="{r}css/style.css?v=4.0">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="{r}css/style.css?v={ASSET_VERSION}">
 </head>
 """
 
@@ -380,9 +407,24 @@ def page_graph(page: dict, url: str, trail: list[tuple[str, str]]) -> list[dict]
             "dateModified": page["updated"],
             "author": person_ref(),
             "publisher": org_ref(),
-            "image": f"{SITE}/images/og-image.png",
+            "image": page_image(page),
             "mainEntityOfPage": {"@id": url},
         })
+        films = [f for f in page_films(page) if f["kind"] == "video"]
+        if films:
+            film = films[0]
+            graph.append({
+                "@type": "VideoObject",
+                "@id": f"{url}#film",
+                "name": film["title"],
+                "description": film["desc"] or page["description"],
+                "uploadDate": film_date(film),
+                "thumbnailUrl": page_image(page),
+                "embedUrl": f'https://www.tiktok.com/player/v1/{film["id"]}',
+                "url": film_url(film),
+                "inLanguage": "pl-PL",
+                "author": person_ref(),
+            })
     if page.get("faq"):
         graph.append(faq_ld(url, page["faq"]))
     return graph
@@ -397,7 +439,7 @@ def faq_html(faq: list[list[str]]) -> str:
         f"""        <div class="faq-item">
           <button class="faq-question-btn" aria-expanded="false">
             <span class="faq-question-text">{esc(q)}</span>
-            <span class="faq-icon-circle">{PLUS}</span>
+            {PLUS}
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
@@ -416,14 +458,78 @@ def faq_html(faq: list[list[str]]) -> str:
 """
 
 
-def card_html(page: dict, r: str, with_desc: bool = False) -> str:
-    desc = f'\n          <span class="topic-desc">{esc(page["cardDesc"])}</span>' if with_desc and page.get("cardDesc") else ""
-    return (
-        f'        <a href="{r}{page["slug"]}" class="test-preview-card">\n'
-        f'          <span class="test-card-tag">{esc(SECTIONS[page["type"]]["label"])}</span>\n'
-        f'          <span class="test-card-title">{esc(page["card"])}</span>{desc}\n'
-        f'        </a>'
+def rows_html(pages: list[dict], r: str) -> str:
+    """Lista linków w wierszach: tytuł po lewej, opis po prawej."""
+    rows = []
+    for page in pages:
+        desc = f'<span class="row-desc">{esc(page["cardDesc"])}</span>' if page.get("cardDesc") else ""
+        rows.append(f'          <li><a href="{r}{page["slug"]}" class="row-link">'
+                    f'<span class="row-title">{esc(page["card"])}</span>{desc}</a></li>')
+    return '        <ul class="row-list">\n' + "\n".join(rows) + "\n        </ul>"
+
+
+def post_card_html(page: dict, r: str) -> str:
+    films = page_films(page)
+    kind = "Artykuł"
+    if films:
+        kind = ICON_PLAY + ("Film i artykuł" if films[0]["kind"] == "video" else "Karuzela i artykuł")
+    return (f'        <li><a href="{r}{page["slug"]}" class="post-card is-{page["group"]}">'
+            f'<span class="post-title">{esc(page["card"])}</span>'
+            f'<span class="post-desc">{esc(page["cardDesc"])}</span>'
+            f'<span class="post-kind">{kind}</span></a></li>')
+
+
+def post_grid_html(pages: list[dict], r: str, lead: bool = False) -> str:
+    return f'      <ul class="post-grid{" is-lead" if lead else ""}">\n' + "\n".join(post_card_html(p, r) for p in pages) + "\n      </ul>"
+
+
+def film_poster_html(film: dict) -> str:
+    """Okładka: film odtwarza się na stronie po kliknięciu, karuzela otwiera się w TikToku."""
+    video = film["kind"] == "video"
+    attrs = f'data-film="{film["id"]}" data-title="{esc(film["title"])}"' if video else 'target="_blank" rel="noopener"'
+    action = f"{ICON_PLAY}Odtwórz film" if video else "Zobacz karuzelę w TikToku"
+    return (f'<div class="film-player">\n'
+            f'            <a class="film-poster" href="{film_url(film)}" {attrs}>\n'
+            f'              <span class="film-poster-title">{esc(film["title"])}</span>\n'
+            f'              <span class="film-poster-action">{action}</span>\n'
+            f'            </a>\n'
+            f'          </div>')
+
+
+def article_aside_html(page: dict, r: str) -> str:
+    films = page_films(page)
+    poster = ""
+    if films:
+        note = ('\n          <p class="film-note">Film wczytuje się z TikToka dopiero po kliknięciu.</p>'
+                if films[0]["kind"] == "video" else "")
+        poster = f"          {film_poster_html(films[0])}{note}\n"
+    title, text = page.get("book", ["Chcesz o tym pogadać?", "Pierwsze 15 minut online jest bezpłatne. Sprawdzimy, czy mogę pomóc."])
+    return f"""        <aside class="article-aside" aria-label="Film i rezerwacja" data-films>
+{poster}          <div class="book-card">
+            <h2>{esc(title)}</h2>
+            <p>{esc(text)}</p>
+            <a href="{r}index.html#kontakt" class="btn-cta">Umów bezpłatne 15 minut</a>
+          </div>
+        </aside>
+"""
+
+
+def more_films_html(page: dict) -> str:
+    films = page_films(page)[1:]
+    if not films:
+        return ""
+    items = "\n".join(
+        f'          <li><a class="film-link" href="{film_url(f)}" target="_blank" rel="noopener"><span class="film-title">{esc(f["title"])}</span>'
+        + (f'<span class="film-desc">{esc(f["desc"])}</span>' if f["desc"] else "") + "</a></li>"
+        for f in films
     )
+    return f"""      <section class="related">
+        <h2>Więcej na ten temat na TikToku</h2>
+        <ul class="film-list" style="margin-top: 20px;">
+{items}
+        </ul>
+      </section>
+"""
 
 
 def related_html(page: dict, pages: list[dict], r: str) -> str:
@@ -435,12 +541,9 @@ def related_html(page: dict, pages: list[dict], r: str) -> str:
         picked.append(index[slug])
     if not picked:
         return ""
-    cards = "\n".join(card_html(p, r) for p in picked)
     return f"""      <section class="related">
         <h2>Zobacz też</h2>
-        <div class="related-grid">
-{cards}
-        </div>
+{rows_html(picked, r)}
       </section>
 """
 
@@ -452,7 +555,7 @@ def cta_band_html(page: dict, r: str) -> str:
           <h2>Chcesz omówić wynik?</h2>
           <p>Bezpłatne 15 minut rozmowy online. Sprawdzimy, czy konsultacja ma w Twojej sytuacji sens.</p>
         </div>
-        <a href="{r}index.html#kontakt" class="btn-cta">Umów bezpłatne 15 minut {ARROW_WHITE}</a>
+        <a href="{r}index.html#kontakt" class="btn-cta">Umów bezpłatne 15 minut</a>
       </section>
 """
     return f"""      <section class="cta-band">
@@ -460,23 +563,51 @@ def cta_band_html(page: dict, r: str) -> str:
           <h2>Zacznij od bezpłatnych 15 minut</h2>
           <p>Krótka rozmowa online, bez zobowiązań. Pełna konsultacja trwa 60 minut i kosztuje {PRICE_SESSION} zł.</p>
         </div>
-        <a href="{r}index.html#kontakt" class="btn-cta">Wybierz termin {ARROW_WHITE}</a>
+        <a href="{r}index.html#kontakt" class="btn-cta">Wybierz termin</a>
       </section>
 """
 
 
 def author_html(r: str) -> str:
     return f"""      <aside class="author-box" aria-label="O autorze">
-        <img src="{r}images/kacper-760.webp" width="68" height="68" alt="Kacper Kulesza – psycholog" loading="lazy" decoding="async">
+        <img src="{r}images/kacper-760.webp" width="76" height="76" alt="Kacper Kulesza – psycholog" loading="lazy" decoding="async">
         <div>
           <strong>Kacper Kulesza, psycholog</strong>
           <p>Absolwent psychologii na Uniwersytecie SWPS. Prowadzi konsultacje psychologiczne online, korzystając z podejścia jednosesyjnego i technik poznawczo-behawioralnych (CBT). <a href="{r}index.html#o-mnie">Więcej o mnie</a></p>
         </div>
       </aside>
       <div class="crisis-note">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF7A29" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5h.01"></path></svg>
         <p><strong>W kryzysie nie czekaj na wizytę.</strong> Jeśli masz myśli samobójcze albo czujesz, że nie jesteś bezpieczny, zadzwoń: <strong>112</strong> (numer alarmowy), <strong>116 123</strong> (telefon zaufania dla dorosłych) lub <strong>800 70 2222</strong> (całodobowe centrum wsparcia). Ta strona ma charakter edukacyjny i nie zastępuje diagnozy ani leczenia.</p>
       </div>
+"""
+
+
+def render_article(page: dict, pages: list[dict], r: str, breadcrumbs: str, meta_line: str, faq: str) -> str:
+    """Artykuł poradnika: tekst, a obok film i zapis na rozmowę."""
+    return f"""
+  <main id="main-content" class="article-main">
+
+    <article class="container">
+      <nav class="breadcrumbs" aria-label="Okruszki">{breadcrumbs}</nav>
+      <div class="article-layout">
+        <div class="article-body">
+      <h1>{esc(page["h1"])}</h1>
+      <p class="article-meta">{meta_line}</p>
+      <div class="answer-box">
+        <p>{page["lead"]}</p>
+      </div>
+        </div>
+{article_aside_html(page, r)}
+        <div class="article-body article-rest">
+      <div class="prose">
+{page["body"]}
+      </div>
+
+{faq}{cta_band_html(page, r)}{more_films_html(page)}{related_html(page, pages, r)}{author_html(r)}        </div>
+      </div>
+    </article>
+  </main>
+
 """
 
 
@@ -515,15 +646,15 @@ def render_page(page: dict, pages: list[dict]) -> str:
     cta_top = ""
     if page.get("testKey"):
         cta_top = f"""      <div class="article-cta-row">
-        <a href="{r}testy.html#{page['testKey']}" class="btn-cta">Rozpocznij test {ARROW_WHITE}</a>
-        <a href="{r}testy.html" class="btn-outline">Wszystkie testy {ARROW}</a>
+        <a href="{r}testy.html#{page['testKey']}" class="btn-cta">Rozpocznij test</a>
+        <a href="{r}testy.html" class="btn-outline">Wszystkie testy</a>
       </div>
 """
     elif page["type"] in ("service", "problem"):
-        second = (f'<a href="{r}konsultacja-psychologiczna-online.html" class="btn-outline">Jak wygląda konsultacja {ARROW}</a>'
-                  if page["type"] == "problem" else f'<a href="{r}kontakt.html" class="btn-outline">Napisz lub zadzwoń {ARROW}</a>')
+        second = (f'<a href="{r}konsultacja-psychologiczna-online.html" class="btn-outline">Jak wygląda konsultacja</a>'
+                  if page["type"] == "problem" else f'<a href="{r}kontakt.html" class="btn-outline">Napisz lub zadzwoń</a>')
         cta_top = f"""      <div class="article-cta-row">
-        <a href="{r}index.html#kontakt" class="btn-cta">Umów bezpłatne 15 minut {ARROW_WHITE}</a>
+        <a href="{r}index.html#kontakt" class="btn-cta">Umów bezpłatne 15 minut</a>
         {second}
       </div>
 """
@@ -536,17 +667,14 @@ def render_page(page: dict, pages: list[dict]) -> str:
     return (
         head_html(title=page["title"], description=page["description"], canonical=url, r=r,
                   og_type="article" if is_article else "website", graph=page_graph(page, url, trail),
-                  extra_meta=extra_meta)
+                  extra_meta=extra_meta, image=page_image(page) if is_article else f"{SITE}/images/og-image.png")
         + '<body style="min-height: 100vh; display: flex; flex-direction: column;">\n\n'
         + header_html(r, active)
-        + f"""
+        + (render_article(page, pages, r, breadcrumbs, meta_line, faq) if is_article else f"""
   <main id="main-content" class="article-main">
-    <div class="bg-blob" style="top: -90px; left: -220px; width: 820px; height: 640px; background: radial-gradient(46% 48% at 46% 40%, rgba(28,134,238,.26) 0%, rgba(28,134,238,0) 72%), radial-gradient(40% 42% at 70% 64%, rgba(255,197,66,.2) 0%, rgba(255,197,66,0) 74%);"></div>
-    <div class="bg-blob" style="top: 520px; right: -240px; width: 700px; height: 560px; background: radial-gradient(44% 46% at 50% 50%, rgba(255,122,41,.14) 0%, rgba(255,122,41,0) 74%);"></div>
 
     <article class="container article-container">
       <nav class="breadcrumbs" aria-label="Okruszki">{breadcrumbs}</nav>
-      <span class="section-tag">{esc(page.get("tag", section["label"]))}</span>
       <h1>{esc(page["h1"])}</h1>
       <p class="article-meta">{meta_line}</p>
       <div class="answer-box">
@@ -560,8 +688,8 @@ def render_page(page: dict, pages: list[dict]) -> str:
 {faq}{cta_band_html(page, r)}{related_html(page, pages, r)}{author_html(r)}    </article>
   </main>
 
-"""
-        + footer_html(pages, r)
+""")
+        + footer_html(pages, r, films=bool(page.get("films")))
         + "</body>\n</html>\n"
     )
 
@@ -583,31 +711,30 @@ def render_hub(pages: list[dict]) -> str:
         },
         breadcrumb_ld([("Strona główna", f"{SITE}/"), ("Poradnik", url)]),
     ]
-    cards = "\n".join(card_html(p, r, with_desc=True) for p in articles)
-    problems = "\n".join(card_html(p, r) for p in by_type(pages, "problem"))
+    groups = "\n".join(
+        f"""      <section class="hub-group" id="{key}">
+        <h2>{name}</h2>
+{post_grid_html([p for p in articles if p["group"] == key], r)}
+      </section>"""
+        for key, name in GROUPS
+    )
     return (
         head_html(title=title, description=description, canonical=url, r=r, og_type="website", graph=graph)
         + '<body style="min-height: 100vh; display: flex; flex-direction: column;">\n\n'
         + header_html(r, "Poradnik")
         + f"""
   <main id="main-content" class="article-main">
-    <div class="bg-blob" style="top: -90px; left: -220px; width: 820px; height: 640px; background: radial-gradient(46% 48% at 46% 40%, rgba(28,134,238,.26) 0%, rgba(28,134,238,0) 72%), radial-gradient(40% 42% at 70% 64%, rgba(255,197,66,.2) 0%, rgba(255,197,66,0) 74%);"></div>
 
-    <div class="container" style="max-width: 1000px; position: relative;">
+    <div class="container">
       <nav class="breadcrumbs" aria-label="Okruszki"><a href="{r}index.html">Strona główna</a> <span aria-hidden="true">›</span> <span aria-current="page">Poradnik</span></nav>
-      <span class="section-tag">Poradnik</span>
       <h1>Poradnik psychologiczny</h1>
-      <p style="margin-top: 16px; max-width: 62ch; font-size: 1.08rem;">Krótkie odpowiedzi na pytania, które najczęściej słyszę przed pierwszą rozmową. Każdy artykuł zaczyna się od konkretu i podaje źródła.</p>
+      <p style="margin-top: 16px; max-width: 62ch;">Krótkie odpowiedzi na konkretne pytania. Część rozwija moje filmy z TikToka. Każdy artykuł zaczyna się od konkretu i podaje źródła.</p>
 
-      <div class="topic-grid">
-{cards}
-      </div>
+{groups}
 
       <section class="related">
         <h2>W czym pomagam</h2>
-        <div class="related-grid">
-{problems}
-        </div>
+{rows_html(by_type(pages, "problem"), r)}
       </section>
 
 {cta_band_html({"type": "article"}, r)}    </div>
@@ -690,6 +817,40 @@ Testy na stronie są narzędziami przesiewowymi i nie stawiają diagnozy. W sytu
     (ROOT / "llms.txt").write_text(text, encoding="utf-8", newline="\n")
 
 
+def patch_block(name: str, marker: str, block: str) -> None:
+    """Podmienia fragment między <!-- marker:start --> i <!-- marker:end --> w stronie pisanej ręcznie."""
+    path = ROOT / name
+    with open(path, encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    pattern = re.compile(rf"([ \t]*<!-- {marker}:start[^>]*-->).*?([ \t]*<!-- {marker}:end -->)", re.S)
+    if not pattern.search(text):
+        sys.exit(f"{name}: brak znaczników {marker}:start / {marker}:end")
+    eol = "\r\n" if "\r\n" in text else "\n"
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(pattern.sub(lambda m: m[1] + ("\n" + block + "\n").replace("\n", eol) + m[2], text, count=1))
+
+
+def film_groups_html(pages: list[dict]) -> str:
+    """Lista wszystkich filmów do materialy.html, z linkiem do artykułu, jeśli jakiś z filmu powstał."""
+    article_for = {}
+    for page in by_type(pages, "article"):
+        for film_id in page.get("films", []):
+            article_for.setdefault(film_id, page)
+    out = []
+    for group in load_films():
+        items = []
+        for film in group["films"]:
+            attrs = f'data-film="{film["id"]}"' if film["kind"] == "video" else 'target="_blank" rel="noopener"'
+            desc = f'<span class="film-desc">{esc(film["desc"])}</span>' if film["desc"] else ""
+            page = article_for.get(film["id"])
+            article = f'<a class="film-article text-link" href="{page["slug"]}">Artykuł: {esc(page["card"])}</a>' if page else ""
+            items.append(f'                <li><a class="film-link" href="{film_url(film)}" {attrs}>'
+                         f'<span class="film-title">{esc(film["title"])}</span>{desc}</a>{article}</li>')
+        out.append(f'            <div class="film-group">\n              <h3>{esc(group["group"])}</h3>\n'
+                   f'              <ul class="film-list">\n' + "\n".join(items) + "\n              </ul>\n            </div>")
+    return "\n".join(out)
+
+
 def patch_static_footers(pages: list[dict]) -> None:
     """Odświeża mapę linków w stopkach stron pisanych ręcznie (między znacznikami)."""
     block = foot_sitemap_html(pages, "")
@@ -717,6 +878,8 @@ def main() -> None:
     write_sitemap(pages, today)
     write_llms(pages)
     patch_static_footers(pages)
+    patch_block("materialy.html", "filmy", film_groups_html(pages))
+    patch_block("index.html", "artykuly", post_grid_html(featured(pages), "", lead=True))
     print(f"Zbudowano {len(pages)} podstron + hub poradnika, sitemap.xml, llms.txt")
 
 

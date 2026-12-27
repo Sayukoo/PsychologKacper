@@ -39,7 +39,7 @@
         "@id": "https://psychologkacper.pl/testy.html",
         "url": "https://psychologkacper.pl/testy.html",
         "name": "Testy Psychologiczne Online – Samoocena objawów",
-        "description": "Bezpłatne, certyfikowane kwestionariusze psychologiczne: ASRS-v1.1 (ADHD u dorosłych), GAD-7 (lęk), PHQ-9 (depresja), WHO-5 (dobrostan).",
+        "description": "Bezpłatne, przesiewowe kwestionariusze psychologiczne: ASRS-v1.1 (ADHD u dorosłych), GAD-7 (lęk), PHQ-9 (depresja), WHO-5 (dobrostan).",
         "inLanguage": "pl-PL",
         "isPartOf": {
           "@type": "WebSite",
@@ -98,21 +98,16 @@
   <!-- Fonts & Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=4.0">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=6.0">
 </head>
 <body style="min-height: 100vh; display: flex; flex-direction: column;">
 
   <a href="#hub-section" class="skip-link">Przejdź do treści</a>
-  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar"></div></div>
 
-  <!-- Sticky Header -->
   <header class="site-header">
     <div class="nav-shell">
-      <a href="index.html" class="brand-link">
-        <span class="brand-logo">KK</span>
-        <span class="brand-text">Kacper Kulesza <span class="dot">·</span> psycholog</span>
-      </a>
+      <a href="index.html" class="brand-link"><span class="brand-logo" aria-hidden="true">KK</span><span>Kacper Kulesza <span class="brand-role">psycholog</span></span></a>
       <nav class="nav-links" aria-label="Główna nawigacja">
         <a href="index.html#o-mnie" class="nav-link">O mnie</a>
         <a href="index.html#w-czym-pomagam" class="nav-link">W czym pomagam</a>
@@ -122,12 +117,7 @@
         <a href="materialy.html" class="nav-link">Materiały</a>
         <a href="kontakt.html" class="nav-link">Kontakt</a>
       </nav>
-      <a href="https://calendly.com/kacperkulesza/15min" target="_blank" rel="noopener" class="btn-cta desktop-nav-cta">
-        Konsultacja 15 min
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M13 6l6 6-6 6"></path></svg>
-      </a>
-      
-      <!-- Minimalist Mobile Hamburger Button -->
+      <a href="index.html#kontakt" class="btn-cta desktop-nav-cta">Umów 15 minut</a>
       <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Otwórz menu" aria-expanded="false">
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
@@ -136,147 +126,79 @@
     </div>
   </header>
 
-  <!-- Backdrop Overlay -->
   <div id="mobile-backdrop" class="mobile-backdrop"></div>
 
-  <!-- Fullscreen Mobile Drawer Menu -->
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="mobile-drawer-header">
-      <div class="brand-link">
-        <span class="brand-logo">KK</span>
-        <span class="brand-text">Kacper Kulesza <span class="dot">·</span> psycholog</span>
-      </div>
+      <span class="brand-link"><span class="brand-logo" aria-hidden="true">KK</span><span>Kacper Kulesza <span class="brand-role">psycholog</span></span></span>
       <button id="mobile-drawer-close" class="mobile-drawer-close" aria-label="Zamknij menu">✕</button>
     </div>
 
     <nav class="mobile-nav-links" aria-label="Nawigacja mobilna">
-      <a href="index.html" class="mobile-nav-link">
-        <span>Strona główna</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="index.html#o-mnie" class="mobile-nav-link">
-        <span>O mnie</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="index.html#w-czym-pomagam" class="mobile-nav-link">
-        <span>W czym pomagam</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="index.html#cennik" class="mobile-nav-link">
-        <span>Cennik</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="testy.html" class="mobile-nav-link active">
-        <span>Testy psychologiczne</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="poradnik/" class="mobile-nav-link">
-        <span>Poradnik</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="materialy.html" class="mobile-nav-link">
-        <span>Darmowe materiały</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="index.html#faq" class="mobile-nav-link">
-        <span>Częste pytania (FAQ)</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
-      <a href="kontakt.html" class="mobile-nav-link">
-        <span>Kontakt</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
-      </a>
+      <a href="index.html" class="mobile-nav-link">Strona główna</a>
+      <a href="index.html#o-mnie" class="mobile-nav-link">O mnie</a>
+      <a href="index.html#w-czym-pomagam" class="mobile-nav-link">W czym pomagam</a>
+      <a href="index.html#cennik" class="mobile-nav-link">Cennik</a>
+      <a href="testy.html" class="mobile-nav-link active">Testy psychologiczne</a>
+      <a href="poradnik/" class="mobile-nav-link">Poradnik</a>
+      <a href="materialy.html" class="mobile-nav-link">Darmowe materiały</a>
+      <a href="index.html#faq" class="mobile-nav-link">Częste pytania (FAQ)</a>
+      <a href="kontakt.html" class="mobile-nav-link">Kontakt</a>
     </nav>
 
-    <a href="https://calendly.com/kacperkulesza/15min" target="_blank" rel="noopener" class="btn-cta" style="margin-top: 24px; padding: 14px 20px; font-size: 1rem; justify-content: center; width: 100%; text-align: center; box-sizing: border-box;">
-      Zarezerwuj konsultację 15 min
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M13 6l6 6-6 6"></path></svg>
-    </a>
+    <a href="index.html#kontakt" class="btn-cta btn-block">Umów bezpłatne 15 minut</a>
 
     <div class="mobile-drawer-contact">
-      <a href="tel:+48572450606" class="mobile-contact-pill">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C86EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 4 5.5c0-1.1.9-2 2-2Z"></path></svg>
-        572 450 606
-      </a>
-      <a href="mailto:kackul17@gmail.com" class="mobile-contact-pill">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C86EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg>
-        kackul17@gmail.com
-      </a>
+      <a href="tel:+48572450606">572 450 606</a>
+      <a href="mailto:kackul17@gmail.com">kackul17@gmail.com</a>
     </div>
   </div>
 
-  <!-- View 1: Hub Section (All 4 tests) -->
-  <main id="hub-section" class="section" style="flex: 1; padding: 70px 0 80px;">
-    <div class="bg-blob" style="top: -90px; left: -200px; width: 840px; height: 660px; background: radial-gradient(46% 48% at 46% 40%, rgba(28,134,238,.3) 0%, rgba(28,134,238,0) 72%), radial-gradient(40% 42% at 70% 64%, rgba(255,197,66,.24) 0%, rgba(255,197,66,0) 74%);"></div>
-    <div class="bg-blob" style="top: 220px; right: -220px; width: 740px; height: 600px; background: radial-gradient(44% 46% at 50% 50%, rgba(255,122,41,.18) 0%, rgba(255,122,41,0) 74%);"></div>
-
-    <div class="container" style="max-width: 1000px;">
-      <div style="text-align: center; max-width: 62ch; margin: 0 auto;">
-        <span class="section-tag">Za darmo, bez zapisywania się</span>
-        <h1 style="font-size: 2.85rem; line-height: 1.1; letter-spacing: -0.035em;">Sprawdź, co naprawdę dzieje się w Twojej głowie</h1>
-        <p style="margin-top: 18px; font-size: 1.1rem;">Jedno pytanie na ekran, jedno kliknięcie na odpowiedź. Wynik dostajesz od razu. Nic nie zapisuję i nigdzie nie wysyłam.</p>
-      </div>
-
-      <!-- Test Hub Cards Container -->
-      <div id="tests-hub-cards" class="tests-hub-grid"></div>
-
-      <!-- Disclaimer -->
-      <div style="margin-top: 40px; display: flex; align-items: flex-start; gap: 16px; padding: 22px 24px; border-radius: 16px; border: 1px solid rgba(255,122,41,.45); background: rgba(255,122,41,.06);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF7A29" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5h.01"></path></svg>
-        <p style="font-size: 0.92rem; line-height: 1.65; color: var(--color-text-muted);">
-          Te testy nie stawiają diagnozy. Pokazują nasilenie objawów w ostatnich tygodniach i pomagają nazwać to, co czujesz. Diagnozę może postawić wyłącznie psycholog lub psychiatra po rozmowie z Tobą.
-        </p>
-      </div>
-
-      <!-- Statyczne opisy testów (czytelne bez JavaScriptu) -->
-      <section style="margin-top: 56px;">
-        <h2 style="font-size: 1.6rem;">Jak czytać wyniki</h2>
-        <p style="margin-top: 12px; max-width: 68ch;">Każdy kwestionariusz ma osobną stronę z opisem: co mierzy, jak liczy się punkty, co oznaczają przedziały wyników i co zrobić dalej.</p>
-        <div class="topic-grid" style="margin-top: 22px;">
-          <a href="test-depresja-phq9.html" class="test-preview-card">
-            <span class="test-card-tag">PHQ-9 · 9 pytań · 2 min</span>
-            <span class="test-card-title">Test na depresję PHQ-9</span>
-            <span class="topic-desc">Nastrój, sen, energia i koncentracja w ostatnich dwóch tygodniach. Wynik 0–27 punktów.</span>
-          </a>
-          <a href="test-lek-gad7.html" class="test-preview-card">
-            <span class="test-card-tag">GAD-7 · 7 pytań · 2 min</span>
-            <span class="test-card-title">Test na lęk GAD-7</span>
-            <span class="topic-desc">Niepokój, napięcie i zamartwianie się w ostatnich dwóch tygodniach. Wynik 0–21 punktów.</span>
-          </a>
-          <a href="test-dobrostan-who5.html" class="test-preview-card">
-            <span class="test-card-tag">WHO-5 · 5 pytań · 1 min</span>
-            <span class="test-card-title">Test samopoczucia WHO-5</span>
-            <span class="topic-desc">Ogólny dobrostan psychiczny. Wynik 0–25 punktów, poniżej 13 oznacza obniżone samopoczucie.</span>
-          </a>
-          <a href="test-adhd-asrs.html" class="test-preview-card">
-            <span class="test-card-tag">ASRS-v1.1 · 18 pytań · 3 min</span>
-            <span class="test-card-title">Test na ADHD u dorosłych (ASRS)</span>
-            <span class="topic-desc">Uwaga, organizacja, nadruchliwość i impulsywność w ostatnich sześciu miesiącach.</span>
-          </a>
+  <!-- Widok 1: lista testów -->
+  <main id="hub-section" style="flex: 1;">
+    <section class="section">
+      <div class="container">
+        <div class="page-head">
+          <h1>Bezpłatne testy psychologiczne</h1>
+          <p>Jedno pytanie na ekran, wynik od razu po ostatniej odpowiedzi. Niczego nie zapisuję ani nie wysyłam.</p>
         </div>
-      </section>
-    </div>
+        <div id="tests-hub-cards" class="tests-hub-grid"></div>
+        <div class="notice">
+          <p>Te testy nie stawiają diagnozy. Pokazują nasilenie objawów i pomagają nazwać to, co czujesz. Diagnozę może postawić wyłącznie psycholog lub psychiatra po rozmowie z Tobą.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted">
+      <div class="container split">
+        <div class="split-head">
+          <h2>Jak czytać wyniki</h2>
+          <p>Co mierzy każdy test, jak liczy się punkty i co zrobić dalej.</p>
+        </div>
+        <ul class="row-list">
+            <li><a class="row-link" href="test-depresja-phq9.html"><span class="row-title">Test na depresję PHQ-9</span><span class="row-desc">Nastrój, sen, energia i koncentracja w ostatnich dwóch tygodniach. Wynik 0–27 punktów.</span></a></li>
+            <li><a class="row-link" href="test-lek-gad7.html"><span class="row-title">Test na lęk GAD-7</span><span class="row-desc">Niepokój, napięcie i zamartwianie się w ostatnich dwóch tygodniach. Wynik 0–21 punktów.</span></a></li>
+            <li><a class="row-link" href="test-dobrostan-who5.html"><span class="row-title">Test samopoczucia WHO-5</span><span class="row-desc">Ogólny dobrostan psychiczny. Wynik 0–25 punktów, poniżej 13 oznacza obniżone samopoczucie.</span></a></li>
+            <li><a class="row-link" href="test-adhd-asrs.html"><span class="row-title">Test na ADHD u dorosłych (ASRS)</span><span class="row-desc">Uwaga, organizacja, nadruchliwość i impulsywność w ostatnich sześciu miesiącach.</span></a></li>
+        </ul>
+      </div>
+    </section>
   </main>
 
-  <!-- View 2: Quiz Runner (Step by Step) -->
-  <main id="runner-section" class="section" style="flex: 1; padding: 40px 0 70px; display: none;">
-    <div class="bg-blob" style="top: -60px; left: -200px; width: 800px; height: 640px; background: radial-gradient(46% 48% at 50% 44%, rgba(28,134,238,.2) 0%, rgba(28,134,238,0) 74%);"></div>
-
+  <!-- Widok 2: przebieg testu -->
+  <main id="runner-section" class="section" style="flex: 1; display: none;">
     <div class="container">
       <div id="quiz-runner-content" class="quiz-runner-container"></div>
     </div>
   </main>
 
-  <!-- View 3: Quiz Result -->
-  <main id="result-section" class="section" style="flex: 1; padding: 44px 0 80px; display: none;">
-    <div class="bg-blob" style="top: -60px; right: -200px; width: 800px; height: 640px; background: radial-gradient(46% 48% at 50% 44%, rgba(28,134,238,.24) 0%, rgba(28,134,238,0) 74%), radial-gradient(40% 42% at 30% 66%, rgba(255,197,66,.2) 0%, rgba(255,197,66,0) 74%);"></div>
-
-    <div class="container" style="max-width: 780px;">
+  <!-- Widok 3: wynik -->
+  <main id="result-section" class="section" style="flex: 1; display: none;">
+    <div class="container" style="max-width: 808px;">
       <div id="quiz-result-content"></div>
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <!-- foot-sitemap:start (generowane przez tools/build.py) -->
@@ -313,44 +235,36 @@
         <div>
           <h3>Poradnik</h3>
           <ul>
-            <li><a href="poradnik/psycholog-psychoterapeuta-psychiatra-roznice.html">Psycholog, psychoterapeuta czy psychiatra?</a></li>
-            <li><a href="poradnik/jak-wyglada-konsultacja-psychologiczna-online.html">Jak wygląda konsultacja online?</a></li>
-            <li><a href="poradnik/czy-jedna-sesja-u-psychologa-moze-pomoc.html">Czy jedna sesja może pomóc?</a></li>
-            <li><a href="poradnik/natlok-mysli-przed-snem.html">Natłok myśli przed snem – 5 technik</a></li>
-            <li><a href="poradnik/kiedy-isc-do-psychologa.html">Kiedy iść do psychologa?</a></li>
+            <li><a href="poradnik/styl-lekowo-ambiwalentny.html">Styl lękowo-ambiwalentny</a></li>
+            <li><a href="poradnik/natretne-mysli.html">Natrętne myśli</a></li>
+            <li><a href="poradnik/czy-mam-adhd.html">Czy na pewno masz ADHD?</a></li>
+            <li><a href="poradnik/dobry-psycholog.html">Jak rozpoznać dobrego psychologa?</a></li>
+            <li><a href="poradnik/toksyczna-relacja.html">Toksyczna relacja: dlaczego trudno odejść?</a></li>
+            <li><a href="poradnik/ciagle-przepraszanie.html">Przepraszasz za wszystko?</a></li>
             <li><a href="poradnik/">Wszystkie artykuły</a></li>
           </ul>
         </div>
       </nav>
       <!-- foot-sitemap:end -->
       <div class="foot-grid">
-        <span class="brand-logo" style="font-size: 2rem;">KK</span>
-        
+        <strong>Kacper Kulesza, psycholog</strong>
         <div class="foot-contact-links">
-          <a href="tel:+48572450606" class="foot-contact-item">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 4 5.5c0-1.1.9-2 2-2Z"></path></svg>
-            572 450 606
-          </a>
-          <a href="mailto:kackul17@gmail.com" class="foot-contact-item">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg>
-            kackul17@gmail.com
-          </a>
+          <a href="tel:+48572450606">572 450 606</a>
+          <a href="mailto:kackul17@gmail.com">kackul17@gmail.com</a>
+          <a href="https://www.tiktok.com/@psycholog.kacper" target="_blank" rel="me noopener">TikTok</a>
+          <a href="index.html#privacy-toggle-btn">Polityka prywatności</a>
         </div>
-        
-        <div style="text-align: right; font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted);">
-          © 2026 Kacper Kulesza<br>Wszelkie prawa zastrzeżone.
-        </div>
+        <span>© 2026 Kacper Kulesza</span>
       </div>
     </div>
   </footer>
 
-  <!-- Back to top -->
   <button class="back-to-top" type="button" aria-label="Wróć na górę strony">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
   </button>
 
-  <script src="js/main.js"></script>
-  <script src="js/tests-data.js"></script>
-  <script src="js/tests.js"></script>
+  <script src="js/main.js?v=6.0"></script>
+  <script src="js/tests-data.js?v=6.0"></script>
+  <script src="js/tests.js?v=6.0"></script>
 </body>
 </html>

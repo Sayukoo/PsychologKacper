@@ -1,59 +1,54 @@
 /* ==========================================================================
-   Design Tokens & Variables - Kacper Kulesza (Psycholog)
+   Zmienne: kolory marki, linie, odstępy
+   Marka: niebieski #1C86EE, żółty #FFC542, pomarańczowy #FF7A29.
+   Pomarańczowy przycisk = zapis na rozmowę. Kolory kładziemy płasko, gradient
+   tylko w logo KK i w ramce napisów (jak na filmach z TikToka).
    ========================================================================== */
 
 :root {
   --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Colors */
-  --color-blue: #1C86EE;
-  --color-blue-light: #3E9BF2;
-  --color-blue-dark: #0F6FCC;
-  --color-blue-subtle: rgba(28, 134, 238, 0.08);
-  --color-blue-border: rgba(28, 134, 238, 0.32);
+  /* Marka: pełne pola koloru */
+  --brand-blue: #1C86EE;
+  --brand-yellow: #FFC542;
+  --brand-orange: #FF7A29;
+  --brand-gradient: linear-gradient(97deg, #1C86EE 0%, #3E9BF2 24%, #FFC542 62%, #FF7A29 100%);
 
-  --color-yellow: #FFC542;
-  --color-orange: #FF7A29;
-  --color-orange-dark: #E66315;
-  --color-orange-subtle: rgba(255, 122, 41, 0.08);
-  --color-orange-border: rgba(255, 122, 41, 0.4);
+  /* Niebieski w tekście, linkach i pod białym tekstem (kontrast AA) */
+  --color-blue: #0F6FCC;
+  --color-blue-dark: #0A559E;
+  --color-blue-subtle: #EAF4FE;
+  --color-blue-border: #B9D8F7;
 
+  /* Pomarańczowy w tekście i ostrzeżeniach */
+  --color-orange: #B84A0B;
+  --color-orange-dark: #933810;
+  --color-orange-subtle: #FFF3EB;
+  --color-orange-border: #FFC9A6;
+
+  --color-yellow-subtle: #FFF5DC;
+
+  /* Tekst */
   --color-text-main: #16181C;
-  --color-text-muted: #64748B;
-  --color-text-subtle: #94A3B8;
+  --color-text-body: #3A424D;
+  --color-text-muted: #56606C;
+  --color-text-subtle: #6A7480;
+
+  /* Tła i linie */
   --color-bg-white: #FFFFFF;
-  --color-bg-soft: #F8FAFC;
-  --color-bg-card: rgba(255, 255, 255, 0.78);
+  --color-bg-soft: #F2F8FE;
+  --color-bg-card: #FFFFFF;
+  --color-bg-panel: var(--brand-yellow);
+  --color-line: #DCE7F2;
 
-  /* Gradients */
-  --gradient-cta: linear-gradient(97deg, #1C86EE 0%, #3E9BF2 24%, #FFC542 62%, #FF7A29 100%);
-  --gradient-cta-hover: linear-gradient(97deg, #1877D5 0%, #358CE0 24%, #F5BA36 62%, #F06D1D 100%);
-  --gradient-text: linear-gradient(96deg, #1C86EE 0%, #3E9BF2 26%, #FFC542 62%, #FF7A29 100%);
-  --gradient-line: linear-gradient(90deg, rgba(28,134,238,0) 0%, var(--color-blue) 35%, var(--color-orange) 100%);
+  --shadow-dialog: 0 20px 50px rgba(22, 24, 28, 0.22);
 
-  /* Shadows */
-  --shadow-nav: 0 10px 34px rgba(22, 24, 28, 0.07);
-  --shadow-nav-scrolled: 0 14px 44px rgba(22, 24, 28, 0.13);
-  --shadow-card: 0 10px 30px rgba(28, 134, 238, 0.06);
-  --shadow-card-hover: 0 22px 48px rgba(28, 134, 238, 0.17);
-  --shadow-cta: 0 10px 24px rgba(255, 122, 41, 0.28), inset 0 1.2px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 5px rgba(160, 60, 0, 0.16);
-  --shadow-cta-hover: 0 18px 40px rgba(255, 122, 41, 0.42), inset 0 1.2px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 5px rgba(160, 60, 0, 0.14);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
 
-  /* Radii */
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-xl: 22px;
-  --radius-2xl: 26px;
+  --dur-fast: 0.15s;
 
-  /* Motion */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-back: cubic-bezier(0.34, 1.4, 0.64, 1);
-  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 0.18s;
-  --dur-base: 0.32s;
-  --dur-slow: 0.7s;
-
-  /* Layout */
-  --header-offset: 108px;
+  --header-offset: 92px;
 }
